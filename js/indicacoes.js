@@ -8,7 +8,7 @@
       botao: 'Ver. Evandro',
       nome: 'Evandro Ferreira',
       cargo: 'Presidente da Câmara',
-      arquivo: 'data/indicacoes-evandro.json?v=ind-camara-v5'
+      arquivo: 'data/indicacoes-evandro.json?v=ind-camara-v6'
     }
   ];
 
@@ -123,10 +123,12 @@
     btn.style.setProperty('--pin', CAT_COLOR[it.categoria] || '#2ec4ff');
     btn.setAttribute('aria-label', 'Indicação ' + it.numero + '/' + it.ano + ': ' + (it.resumo_curto || it.ementa || ''));
     btn.innerHTML =
-      '<span class="ind-pin-shadow"></span>' +
-      '<span class="ind-pin-ring"></span>' +
-      '<span class="ind-pin-stem"></span>' +
-      '<span class="ind-pin-ball-wrap"><span class="ind-pin-ball"></span></span>';
+      '<span class="ind-pin-visual">' +
+        '<span class="ind-pin-shadow"></span>' +
+        '<span class="ind-pin-ring"></span>' +
+        '<span class="ind-pin-stem"></span>' +
+        '<span class="ind-pin-ball-wrap"><span class="ind-pin-ball"></span></span>' +
+      '</span>';
     btn.addEventListener('click', function (e) {
       e.preventDefault();
       e.stopPropagation();
@@ -247,6 +249,11 @@
         if (document.body.classList.contains('relato-pick')) return;
         closeCard();
       });
+      const syncScale = function () {
+        document.documentElement.style.setProperty('--ind-pin-scale', map.getZoom() < 13 ? '0.72' : '1');
+      };
+      syncScale();
+      map.on('zoom', syncScale);
     }
   }
 

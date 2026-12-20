@@ -101,44 +101,68 @@ body.relato-pick #map, body.relato-pick .maplibregl-canvas{cursor:crosshair !imp
 
 .maplibregl-marker.relato-marker{
   z-index:5;
-  width:46px;height:72px;
+  width:36px;height:42px;
   background:none;border:0;padding:0;margin:0;
 }
 .relato-pin{
-  width:46px;height:72px;border:0;padding:0;margin:0;background:none;cursor:pointer;
+  width:36px;height:42px;border:0;padding:0;margin:0;background:none;cursor:pointer;
   position:relative;display:block;
 }
 .relato-pin-shadow{
-  position:absolute;left:50%;bottom:1px;width:20px;height:7px;margin-left:-10px;border-radius:50%;
-  background:radial-gradient(ellipse at center, rgba(80,40,0,.4), rgba(80,40,0,0) 72%);
+  position:absolute;left:50%;bottom:0;width:12px;height:4px;margin-left:-6px;border-radius:50%;
+  background:radial-gradient(ellipse at center, rgba(80,40,0,.35), rgba(80,40,0,0) 72%);
 }
 .relato-pin-stem{
-  position:absolute;left:50%;bottom:8px;width:4px;height:26px;margin-left:-2px;border-radius:2px;
+  position:absolute;left:50%;bottom:4px;width:2.5px;height:14px;margin-left:-1.25px;border-radius:2px;
   background:linear-gradient(180deg,#ffe7c2,#e08a2a 55%,#a85a10);
 }
 .relato-pin-head{
-  position:absolute;left:50%;top:4px;width:28px;height:28px;margin-left:-14px;
+  position:absolute;left:50%;top:2px;width:16px;height:16px;margin-left:-8px;
   border-radius:50%;
   display:grid;place-items:center;
   background:radial-gradient(circle at 32% 28%, #fff6e8 0%, #ffb24a 42%, #d06a10 100%);
-  box-shadow:0 0 10px rgba(224,122,32,.55), inset -2px -3px 5px rgba(90,40,0,.25);
-  color:#5a2e00;font-weight:900;font-size:15px;
+  box-shadow:0 0 5px rgba(224,122,32,.45), inset -1px -2px 3px rgba(90,40,0,.25);
+  color:#5a2e00;font-weight:900;font-size:10px;
 }
 .relato-pin-badge{
-  position:absolute;left:50%;top:30px;transform:translateX(-50%);
+  position:absolute;left:50%;top:18px;transform:translateX(-50%);
   white-space:nowrap;
   background:#fff4df;color:#8a4b08;border:1px solid #e0b06a;
-  border-radius:999px;padding:1px 6px;font-size:9px;font-weight:800;
+  border-radius:999px;padding:0 5px;font-size:8px;font-weight:800;
 }
 
 body.night #relato-bar, body.night #relato-sheet, body.night #relato-card{
   background:linear-gradient(180deg,rgba(40,48,62,.96),rgba(28,34,46,.97));
   color:#eef3f8;border-color:rgba(180,200,230,.18);
 }
-body.voo-ativo #relato-ui, body.voo-ativo #traf-btn-relato{display:none !important}
+#relato-fab{
+  position:absolute;
+  right:calc(12px + env(safe-area-inset-right,0px));
+  bottom:calc(var(--sec-h,108px) + 34px);
+  z-index:11;
+  display:flex;align-items:center;gap:7px;
+  border:0;cursor:pointer;
+  padding:8px 12px 8px 8px;
+  border-radius:999px;
+  background:#c56a12;color:#fff;
+  font:800 13px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  box-shadow:0 6px 16px rgba(0,0,0,.28);
+}
+#relato-fab .relato-fab-ico{
+  width:22px;height:22px;border-radius:50%;
+  display:grid;place-items:center;
+  background:#fff;color:#c56a12;font-weight:900;
+}
+#relato-fab[aria-pressed="true"]{background:#8a4b08}
+body:has(#ind-card:not([hidden])) #relato-fab,
+body:has(#relato-sheet:not([hidden])) #relato-fab,
+body:has(#relato-card:not([hidden])) #relato-fab,
+body.relato-pick #relato-fab{display:none}
+body.voo-ativo #relato-ui, body.voo-ativo #relato-fab{display:none !important}
 
 @media (max-width:960px){
   #relato-bar{flex-wrap:wrap;justify-content:center;top:calc(8px + env(safe-area-inset-top,0px))}
   #relato-bar p{white-space:normal;text-align:center;width:100%}
   #relato-sheet,#relato-card{bottom:calc(var(--sec-h,96px) + 8px)}
+  #relato-fab{right:8px;bottom:calc(var(--sec-h,96px) + 28px);font-size:12px;padding:7px 10px 7px 7px}
 }
