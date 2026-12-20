@@ -8,7 +8,7 @@
       botao: 'Ver. Evandro',
       nome: 'Evandro Ferreira',
       cargo: 'Presidente da Câmara',
-      arquivo: 'data/indicacoes-evandro.json?v=ind-camara-v6'
+      arquivo: 'data/indicacoes-evandro.json?v=ind-camara-v7'
     }
   ];
 
@@ -24,19 +24,6 @@
     'educação': 'Educação',
     'outros': 'Outros'
   };
-  const CAT_COLOR = {
-    'trânsito': '#2f8fd8',
-    'asfalto/buraco': '#d0893a',
-    'iluminação': '#e0b423',
-    'limpeza/drenagem': '#2eae86',
-    'lazer/praça': '#5aaa3a',
-    'segurança/monitoramento': '#5b6cff',
-    'transporte/ponto de ônibus': '#e07a30',
-    'saúde': '#e07070',
-    'educação': '#c4845c',
-    'outros': '#2ec4ff'
-  };
-
   const bar = document.getElementById('ind-bar');
   const card = document.getElementById('ind-card');
   if (!bar || !card) return;
@@ -120,7 +107,7 @@
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'ind-pin';
-    btn.style.setProperty('--pin', CAT_COLOR[it.categoria] || '#2ec4ff');
+    btn.style.setProperty('--pin', '#1D4ED8');
     btn.setAttribute('aria-label', 'Indicação ' + it.numero + '/' + it.ano + ': ' + (it.resumo_curto || it.ementa || ''));
     btn.innerHTML =
       '<span class="ind-pin-visual">' +
