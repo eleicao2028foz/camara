@@ -6,7 +6,7 @@
   position:absolute;
   left:calc(10px + env(safe-area-inset-left,0px));
   top:calc(12px + env(safe-area-inset-top,0px));
-  bottom:calc(var(--sec-h, 150px) + 18px);
+  bottom:calc(var(--sec-h, 108px) + 18px);
   z-index:8;
   display:flex;
   align-items:flex-start;

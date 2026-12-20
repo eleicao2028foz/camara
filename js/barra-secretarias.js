@@ -1,4 +1,4 @@
-/* Barra de secretarias: flyTo until the civic building in civic-usuario.js. */
+/* Barra/gaveta de secretarias: flyTo until the civic building in civic-usuario.js. */
 (function () {
   'use strict';
 
@@ -31,18 +31,26 @@
   let activeId = null;
   let tipLock = false;
 
+  function bottomChrome() {
+    const ind = document.getElementById('ind-bar');
+    if (ind) return Math.ceil(ind.getBoundingClientRect().height) + 16;
+    return Math.ceil(bar.getBoundingClientRect().height) + 16;
+  }
+
   function barPadding() {
     const news = document.getElementById('news-strip');
     const newsOn = !!(news && !news.hasAttribute('hidden'));
     const nh = newsOn ? Math.ceil(news.getBoundingClientRect().height) + 10 : 0;
-    const barH = Math.ceil(bar.getBoundingClientRect().height) + 16;
+    const barH = bottomChrome();
     const h = barH + nh;
     document.documentElement.style.setProperty('--sec-h', h + 'px');
     bar.style.setProperty('--sec-h', h + 'px');
     document.documentElement.style.setProperty('--bar-only-h', barH + 'px');
     bar.style.setProperty('--bar-only-h', barH + 'px');
     document.documentElement.style.setProperty('--news-h', nh + 'px');
-    return { top: 28, bottom: h, left: 16, right: 16 };
+    const drawerOpen = bar.classList.contains('is-open');
+    const left = drawerOpen ? Math.ceil(bar.getBoundingClientRect().right) + 12 : 16;
+    return { top: 28, bottom: h, left: left, right: 16 };
   }
   window.__fozBarPad = function(){
     const p = barPadding();
@@ -57,13 +65,14 @@
     const r = ring.getBoundingClientRect();
     tip.textContent = item.getAttribute('data-tooltip') || item.getAttribute('aria-label') || '';
     tip.classList.add('is-on');
-    // measure after text is set
     const tw = tip.getBoundingClientRect().width;
     let left = r.left - stage.left + r.width / 2;
     const min = tw / 2 + 8, max = stage.width - tw / 2 - 8;
     if (left < min) left = min;
     if (left > max) left = max;
     tip.style.left = left + 'px';
+    tip.style.top = (r.top - stage.top - tip.getBoundingClientRect().height - 8) + 'px';
+    tip.style.bottom = 'auto';
   }
 
   function hideTip() {
@@ -85,11 +94,9 @@
     if (item) {
       tipLock = true;
       placeTip(item);
-      // Keep the active button visible on the horizontal mobile scroller.
-      item.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      item.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' });
     }
   }
-
 
   function clearActive() {
     activeId = null;
@@ -147,7 +154,6 @@
     barPadding();
     const s = window.__FOZ_CITY_SIM__;
     if (s && s.ready && s.map) {
-      // Expose for tests / console.
       window.__FOZ_SECRETARIAS__ = { flyTo, cameras: CAMERAS, bar, setActive, clearActive };
       return;
     }
