@@ -136,61 +136,67 @@
 /* Root do Marker: só o MapLibre posiciona. Sem position/transform/perspective aqui. */
 .maplibregl-marker.ind-marker{
   z-index:4;
-  width:44px;
-  height:68px;
+  width:36px;
+  height:40px;
   background:none;
   border:0;
   padding:0;
   margin:0;
 }
 .ind-pin{
-  width:44px;height:68px;
+  width:36px;height:40px;
   border:0;padding:0;margin:0;background:none;cursor:pointer;
   position:relative;
   display:block;
   -webkit-tap-highlight-color:transparent;
 }
+.ind-pin-visual{
+  position:absolute;left:0;right:0;bottom:0;height:32px;
+  transform:scale(var(--ind-pin-scale, 1));
+  transform-origin:50% 100%;
+  pointer-events:none;
+}
 .ind-pin-shadow{
-  position:absolute;left:50%;bottom:1px;width:22px;height:8px;margin-left:-11px;
+  position:absolute;left:50%;bottom:0;width:12px;height:4px;margin-left:-6px;
   border-radius:50%;
-  background:radial-gradient(ellipse at center, rgba(10,30,50,.38), rgba(10,30,50,0) 72%);
+  background:radial-gradient(ellipse at center, rgba(10,30,50,.32), rgba(10,30,50,0) 72%);
   pointer-events:none;
 }
 .ind-pin-ring{
-  position:absolute;left:50%;bottom:3px;width:18px;height:7px;margin-left:-9px;
+  position:absolute;left:50%;bottom:1px;width:13px;height:5px;margin-left:-6.5px;
   border-radius:50%;
-  border:2px solid color-mix(in srgb, var(--pin,#2ec4ff) 80%, #fff);
-  box-shadow:0 0 8px color-mix(in srgb, var(--pin,#2ec4ff) 70%, transparent);
+  border:1.5px solid color-mix(in srgb, var(--pin,#2ec4ff) 75%, #fff);
+  box-shadow:0 0 4px color-mix(in srgb, var(--pin,#2ec4ff) 45%, transparent);
   pointer-events:none;
 }
 .ind-pin-stem{
-  position:absolute;left:50%;bottom:8px;width:4px;height:28px;margin-left:-2px;
+  position:absolute;left:50%;bottom:4px;width:2.5px;height:15px;margin-left:-1.25px;
   border-radius:2px;
   background:linear-gradient(180deg,#f4fbff 0%, #9ad8f5 40%, #3a8fbe 100%);
-  box-shadow:0 0 6px rgba(80,200,255,.45);
+  box-shadow:0 0 3px rgba(80,200,255,.35);
   pointer-events:none;
 }
 .ind-pin-ball-wrap{
-  position:absolute;left:50%;top:2px;width:28px;height:28px;margin-left:-14px;
+  position:absolute;left:50%;top:1px;width:14px;height:14px;margin-left:-7px;
   pointer-events:none;
 }
 .ind-pin-ball{
   display:block;
   position:relative;
-  width:22px;height:22px;margin:3px auto 0;
+  width:11px;height:11px;margin:1px auto 0;
   border-radius:50%;
   background:
     radial-gradient(circle at 32% 28%, #ffffff 0%, #f4fbff 14%, var(--pin,#2ec4ff) 46%, color-mix(in srgb, var(--pin,#2ec4ff) 55%, #08344f) 100%);
   box-shadow:
-    0 0 10px color-mix(in srgb, var(--pin,#2ec4ff) 70%, transparent),
-    inset -3px -4px 6px rgba(8,30,50,.28),
-    inset 2px 2px 4px rgba(255,255,255,.55);
+    0 0 5px color-mix(in srgb, var(--pin,#2ec4ff) 60%, transparent),
+    inset -1.5px -2px 3px rgba(8,30,50,.28),
+    inset 1px 1px 2px rgba(255,255,255,.55);
   animation:ind-ball-glow 2.6s ease-in-out infinite;
 }
 .ind-pin-ball:after{
   content:"";
-  position:absolute;left:6px;top:5px;
-  width:7px;height:5px;border-radius:50%;
+  position:absolute;left:2.5px;top:2px;
+  width:3.5px;height:2.5px;border-radius:50%;
   background:rgba(255,255,255,.78);
   pointer-events:none;
 }

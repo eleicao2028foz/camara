@@ -58,7 +58,7 @@
     document.body.classList.toggle('relato-pick', state.picking);
     const bar = $('relato-bar');
     if (bar) bar.hidden = !state.picking;
-    const btn = document.getElementById('traf-btn-relato');
+    const btn = document.getElementById('relato-fab');
     if (btn) btn.setAttribute('aria-pressed', state.picking ? 'true' : 'false');
     if (!state.picking) closeSheet();
   }
@@ -210,18 +210,14 @@
   }
 
   function montarBotao() {
-    if (document.getElementById('traf-btn-relato')) return true;
-    const trilho = document.querySelector('#traf-dock .traf-rail');
-    if (!trilho) return false;
+    if (document.getElementById('relato-fab')) return true;
     const b = document.createElement('button');
     b.type = 'button';
-    b.className = 'traf-btn';
-    b.id = 'traf-btn-relato';
+    b.id = 'relato-fab';
     b.setAttribute('aria-label', 'Relatar problema');
     b.setAttribute('aria-pressed', 'false');
-    b.title = 'Relatar problema';
-    b.innerHTML = '<svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 4.5 29 27.5H3L16 4.5Z"/><rect x="14.6" y="12" width="2.8" height="8.2" rx="1.2" fill="#fff"/><circle cx="16" cy="23.2" r="1.5" fill="#fff"/></svg>';
-    trilho.appendChild(b);
+    b.innerHTML = '<span class="relato-fab-ico" aria-hidden="true">!</span><span>Relatar problema</span>';
+    document.body.appendChild(b);
     b.addEventListener('click', function () {
       closeCard();
       setPicking(!state.picking);
