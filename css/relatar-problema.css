@@ -1,0 +1,144 @@
+/* Relatar problema: botão, mira, cartão de tipo e marcador em análise. */
+#relato-ui{
+  position:absolute;inset:0;z-index:12;pointer-events:none;
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  color:#2a3138;
+}
+#relato-ui *{box-sizing:border-box}
+#relato-bar{
+  pointer-events:auto;
+  position:absolute;left:50%;top:calc(10px + env(safe-area-inset-top,0px));
+  transform:translateX(-50%);
+  display:flex;align-items:center;gap:8px;
+  max-width:calc(100vw - 24px);
+  padding:8px 10px;
+  border-radius:14px;
+  background:linear-gradient(180deg,rgba(255,250,240,.97),rgba(244,236,220,.97));
+  border:1px solid rgba(40,36,28,.18);
+  box-shadow:0 8px 20px rgba(0,0,0,.22);
+}
+#relato-bar[hidden],#relato-sheet[hidden],#relato-card[hidden],#relato-toast[hidden]{display:none !important}
+#relato-bar p{margin:0;font-weight:750;font-size:13px;white-space:nowrap}
+#relato-bar button,#relato-sheet button,#relato-card button{
+  appearance:none;border:0;cursor:pointer;font:inherit;
+}
+#relato-gps,#relato-cancel-pick{
+  border-radius:999px;padding:7px 10px;font-weight:750;font-size:12px;
+}
+#relato-gps{background:#1d6fb8;color:#fff}
+#relato-cancel-pick{background:#ece7dc;color:#2a3138}
+body.relato-pick #map, body.relato-pick .maplibregl-canvas{cursor:crosshair !important}
+
+#relato-sheet{
+  pointer-events:auto;
+  position:absolute;left:50%;
+  bottom:calc(var(--sec-h,108px) + 12px);
+  transform:translateX(-50%);
+  width:min(440px, calc(100vw - 20px));
+  padding:14px 14px 12px;
+  border-radius:16px;
+  background:linear-gradient(180deg,rgba(255,252,246,.98),rgba(244,238,226,.98));
+  border:1px solid rgba(40,36,28,.2);
+  box-shadow:0 10px 28px rgba(0,0,0,.28);
+}
+#relato-sheet h2{margin:0 0 10px;font-size:16px}
+#relato-tipos{display:flex;flex-wrap:wrap;gap:8px}
+.relato-tipo{
+  border-radius:999px;padding:9px 12px;
+  background:#fff;border:1px solid rgba(40,60,80,.16);
+  font-weight:750;font-size:13px;color:#243140;
+}
+.relato-tipo.is-on{background:#c56a12;color:#fff;border-color:#c56a12}
+#relato-outro{
+  display:block;width:100%;margin-top:10px;
+  border:1px solid rgba(40,36,28,.22);border-radius:10px;
+  padding:9px 10px;font:inherit;
+}
+#relato-outro[hidden]{display:none !important}
+#relato-sheet-actions{display:flex;gap:8px;margin-top:12px}
+#relato-enviar{
+  flex:1;border-radius:12px;padding:10px 12px;
+  background:#c56a12;color:#fff;font-weight:800;
+}
+#relato-enviar:disabled{opacity:.45;cursor:default}
+#relato-cancel-sheet{
+  border-radius:12px;padding:10px 12px;background:#ece7dc;font-weight:750;
+}
+
+#relato-toast{
+  pointer-events:none;
+  position:absolute;left:50%;top:64px;transform:translateX(-50%);
+  background:#1f7a38;color:#fff;font-weight:800;font-size:13px;
+  padding:8px 12px;border-radius:999px;
+  box-shadow:0 6px 16px rgba(0,0,0,.22);
+}
+
+#relato-card{
+  pointer-events:auto;
+  position:absolute;left:50%;
+  bottom:calc(var(--sec-h,108px) + 12px);
+  transform:translateX(-50%);
+  width:min(420px, calc(100vw - 20px));
+  padding:14px 40px 12px 14px;
+  border-radius:16px;
+  background:linear-gradient(180deg,#fffaf2,#f6efe3);
+  border:1px solid rgba(40,36,28,.2);
+  box-shadow:0 10px 28px rgba(0,0,0,.28);
+}
+#relato-card h2{margin:0 0 6px;font-size:16px}
+#relato-card p{margin:0 0 6px;font-size:13px;line-height:1.4}
+#relato-card .relato-status{
+  display:inline-block;margin:2px 0 8px;padding:3px 8px;border-radius:999px;
+  background:#fff1d6;color:#8a4b08;font-weight:800;font-size:12px;
+}
+#relato-remover{
+  border-radius:10px;padding:8px 10px;background:#f3e2d4;color:#7a3410;font-weight:750;
+}
+#relato-card-close{
+  position:absolute;top:8px;right:8px;width:28px;height:28px;border-radius:8px;
+  background:rgba(0,0,0,.06);font-size:18px;
+}
+
+.maplibregl-marker.relato-marker{
+  z-index:5;
+  width:46px;height:72px;
+  background:none;border:0;padding:0;margin:0;
+}
+.relato-pin{
+  width:46px;height:72px;border:0;padding:0;margin:0;background:none;cursor:pointer;
+  position:relative;display:block;
+}
+.relato-pin-shadow{
+  position:absolute;left:50%;bottom:1px;width:20px;height:7px;margin-left:-10px;border-radius:50%;
+  background:radial-gradient(ellipse at center, rgba(80,40,0,.4), rgba(80,40,0,0) 72%);
+}
+.relato-pin-stem{
+  position:absolute;left:50%;bottom:8px;width:4px;height:26px;margin-left:-2px;border-radius:2px;
+  background:linear-gradient(180deg,#ffe7c2,#e08a2a 55%,#a85a10);
+}
+.relato-pin-head{
+  position:absolute;left:50%;top:4px;width:28px;height:28px;margin-left:-14px;
+  border-radius:50%;
+  display:grid;place-items:center;
+  background:radial-gradient(circle at 32% 28%, #fff6e8 0%, #ffb24a 42%, #d06a10 100%);
+  box-shadow:0 0 10px rgba(224,122,32,.55), inset -2px -3px 5px rgba(90,40,0,.25);
+  color:#5a2e00;font-weight:900;font-size:15px;
+}
+.relato-pin-badge{
+  position:absolute;left:50%;top:30px;transform:translateX(-50%);
+  white-space:nowrap;
+  background:#fff4df;color:#8a4b08;border:1px solid #e0b06a;
+  border-radius:999px;padding:1px 6px;font-size:9px;font-weight:800;
+}
+
+body.night #relato-bar, body.night #relato-sheet, body.night #relato-card{
+  background:linear-gradient(180deg,rgba(40,48,62,.96),rgba(28,34,46,.97));
+  color:#eef3f8;border-color:rgba(180,200,230,.18);
+}
+body.voo-ativo #relato-ui, body.voo-ativo #traf-btn-relato{display:none !important}
+
+@media (max-width:960px){
+  #relato-bar{flex-wrap:wrap;justify-content:center;top:calc(8px + env(safe-area-inset-top,0px))}
+  #relato-bar p{white-space:normal;text-align:center;width:100%}
+  #relato-sheet,#relato-card{bottom:calc(var(--sec-h,96px) + 8px)}
+}
