@@ -133,14 +133,21 @@
   background:rgba(0,0,0,.06);color:#2a3138;cursor:pointer;font-size:20px;line-height:1;
 }
 
+/* Root do Marker: só o MapLibre posiciona. Sem position/transform/perspective aqui. */
 .maplibregl-marker.ind-marker{
   z-index:4;
+  width:44px;
+  height:68px;
+  background:none;
+  border:0;
+  padding:0;
+  margin:0;
 }
 .ind-pin{
   width:44px;height:68px;
   border:0;padding:0;margin:0;background:none;cursor:pointer;
   position:relative;
-  transform-origin:50% 100%;
+  display:block;
   -webkit-tap-highlight-color:transparent;
 }
 .ind-pin-shadow{
@@ -172,7 +179,6 @@
   width:22px;height:22px;margin:3px auto 0;
   transform-style:preserve-3d;
   animation:ind-spin 2.8s linear infinite;
-  will-change:transform;
   position:relative;
 }
 .ind-pin-gem:before,

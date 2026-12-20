@@ -8,7 +8,7 @@
       botao: 'Ver. Evandro',
       nome: 'Evandro Ferreira',
       cargo: 'Presidente da Câmara',
-      arquivo: 'data/indicacoes-evandro.json?v=ind-camara-v1'
+      arquivo: 'data/indicacoes-evandro.json?v=ind-camara-v3'
     }
   ];
 
@@ -113,6 +113,10 @@
   }
 
   function makePin(it) {
+    // O root precisa continuar sendo o nó do MapLibre Marker: position absolute + transform inline.
+    // Qualquer position/transform nosso fica só no botão interno, para o pin não se soltar no zoom.
+    const wrap = document.createElement('div');
+    wrap.className = 'ind-marker';
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'ind-pin';
@@ -136,7 +140,8 @@
         });
       }
     });
-    return btn;
+    wrap.appendChild(btn);
+    return wrap;
   }
 
   function renderMarkers() {
@@ -147,10 +152,15 @@
     visiveis().forEach(function (it) {
       if (typeof it.lat !== 'number' || typeof it.lng !== 'number') return;
       const el = makePin(it);
-      const marker = new maplibregl.Marker({ element: el, anchor: 'bottom', pitchAlignment: 'viewport', rotationAlignment: 'viewport' })
+      const marker = new maplibregl.Marker({
+        element: el,
+        anchor: 'bottom',
+        pitchAlignment: 'viewport',
+        rotationAlignment: 'viewport',
+        subpixelPositioning: true
+      })
         .setLngLat([it.lng, it.lat])
         .addTo(map);
-      marker.getElement().classList.add('ind-marker');
       state.markers.push(marker);
     });
   }
