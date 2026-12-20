@@ -11,8 +11,8 @@
 <link rel="stylesheet" href="css/noticias-secretaria.css?v=camara-news-v1">
 <link rel="stylesheet" href="css/secretarias-painel.css?v=sec-painel-v2">
 <link rel="stylesheet" href="css/termometro-secretarias.css?v=termometro-drawer-v1">
-<link rel="stylesheet" href="css/indicacoes.css?v=ind-camara-v7">
-<link rel="stylesheet" href="css/relatar-problema.css?v=relato-v2">
+<link rel="stylesheet" href="css/indicacoes.css?v=ind-camara-v8">
+<link rel="stylesheet" href="css/relatar-problema.css?v=relato-v3">
 <link rel="stylesheet" href="css/historico-predios.css?v=hist-predios-v4">
 <link rel="stylesheet" href="css/clima.css?v=clima-auto-v14">
 <link rel="stylesheet" href="css/clima-barra.css?v=clima-barra-v15">
@@ -298,6 +298,10 @@
       </button>
     </div>
     <div class="ind-filters" hidden></div>
+    <button type="button" id="relato-btn" class="ind-marcar" aria-pressed="false" aria-label="Enviar demanda">
+      <span class="ind-marcar-ico" aria-hidden="true">!</span>
+      <span class="ind-marcar-txt">Enviar demanda</span>
+    </button>
   </div>
 </nav>
 <aside id="ind-card" hidden role="dialog" aria-labelledby="ind-card-title" aria-modal="false">
@@ -312,13 +316,14 @@
 </aside>
 <div id="relato-ui">
   <div id="relato-bar" hidden>
-    <p>Toque no mapa para marcar o problema</p>
+    <p>Toque no mapa para enviar uma demanda</p>
     <button type="button" id="relato-gps">Usar meu GPS</button>
     <button type="button" id="relato-cancel-pick">Cancelar</button>
   </div>
-  <div id="relato-toast" hidden role="status">Relato enviado para análise!</div>
-  <section id="relato-sheet" hidden aria-label="Tipo de problema">
-    <h2>Qual é o problema?</h2>
+  <div id="relato-toast" hidden role="status">Demanda enviada para análise!</div>
+  <section id="relato-sheet" hidden aria-label="Enviar demanda">
+    <h2>Enviar demanda</h2>
+    <p class="relato-sheet-lead">Qual é a demanda?</p>
     <div id="relato-tipos">
       <button type="button" class="relato-tipo" data-id="buraco">Buraco</button>
       <button type="button" class="relato-tipo" data-id="iluminacao">Iluminação</button>
@@ -327,9 +332,9 @@
       <button type="button" class="relato-tipo" data-id="mato">Mato / Praça</button>
       <button type="button" class="relato-tipo" data-id="outro">Outro</button>
     </div>
-    <input id="relato-outro" type="text" maxlength="80" placeholder="Qual é o problema? (opcional)" hidden>
+    <input id="relato-outro" type="text" maxlength="80" placeholder="Qual é a demanda? (opcional)" hidden>
     <div id="relato-sheet-actions">
-      <button type="button" id="relato-enviar" disabled>Enviar relato</button>
+      <button type="button" id="relato-enviar" disabled>Enviar demanda</button>
       <button type="button" id="relato-cancel-sheet">Cancelar</button>
     </div>
   </section>
@@ -338,8 +343,8 @@
     <p class="relato-texto" hidden></p>
     <p class="relato-quando"></p>
     <p class="relato-status"></p>
-    <button type="button" id="relato-remover">Remover relato de teste</button>
-    <button type="button" id="relato-card-close" aria-label="Fechar relato">×</button>
+    <button type="button" id="relato-remover">Remover demanda de teste</button>
+    <button type="button" id="relato-card-close" aria-label="Fechar demanda">×</button>
   </aside>
 </div>
 <aside id="news-strip" hidden aria-live="polite">
@@ -459,5 +464,5 @@
 <script src="js/aviao-botao.js?v=aviao-v1"></script>
 <script src="js/sec-drawer.js?v=camara-drawer-v1"></script>
 <script src="js/indicacoes.js?v=ind-camara-v7"></script>
-<script src="js/relatar-problema.js?v=relato-v2"></script>
+<script src="js/relatar-problema.js?v=relato-v3"></script>
 </body></html>
