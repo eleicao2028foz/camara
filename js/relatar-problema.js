@@ -58,7 +58,7 @@
     document.body.classList.toggle('relato-pick', state.picking);
     const bar = $('relato-bar');
     if (bar) bar.hidden = !state.picking;
-    const btn = document.getElementById('relato-fab');
+    const btn = document.getElementById('relato-btn');
     if (btn) btn.setAttribute('aria-pressed', state.picking ? 'true' : 'false');
     if (!state.picking) closeSheet();
   }
@@ -121,7 +121,7 @@
     btn.type = 'button';
     btn.className = 'relato-pin';
     const info = tipoInfo(relato.tipo);
-    btn.setAttribute('aria-label', 'Relato em análise: ' + info.label);
+    btn.setAttribute('aria-label', 'Demanda em análise: ' + info.label);
     btn.innerHTML =
       '<span class="relato-pin-shadow"></span>' +
       '<span class="relato-pin-stem"></span>' +
@@ -182,7 +182,7 @@
     state.draft = null;
     closeSheet();
     renderMarkers();
-    toast('Relato enviado para análise!');
+    toast('Demanda enviada para análise!');
     openCard(relato);
   }
 
@@ -205,19 +205,15 @@
       if (map) map.easeTo({ center: [lngLat.lng, lngLat.lat], duration: 700, essential: true });
       openSheet(lngLat);
     }, function () {
-      toast('Não foi possível usar o GPS. Toque no mapa para marcar.');
+      toast('Não foi possível usar o GPS. Toque no mapa para enviar a demanda.');
     }, { enableHighAccuracy: true, timeout: 8000, maximumAge: 15000 });
   }
 
   function montarBotao() {
-    if (document.getElementById('relato-fab')) return true;
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.id = 'relato-fab';
-    b.setAttribute('aria-label', 'Relatar problema');
-    b.setAttribute('aria-pressed', 'false');
-    b.innerHTML = '<span class="relato-fab-ico" aria-hidden="true">!</span><span>Relatar problema</span>';
-    document.body.appendChild(b);
+    const b = document.getElementById('relato-btn');
+    if (!b) return false;
+    if (b.dataset.bound === '1') return true;
+    b.dataset.bound = '1';
     b.addEventListener('click', function () {
       closeCard();
       setPicking(!state.picking);

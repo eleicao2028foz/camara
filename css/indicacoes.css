@@ -75,6 +75,28 @@
   padding:2px 0;
 }
 #ind-bar .ind-filters[hidden]{display:none !important}
+#ind-bar .ind-marcar{
+  appearance:none;border:0;cursor:pointer;font:inherit;
+  flex:0 0 auto;margin-left:auto;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  min-height:62px;padding:6px 14px 6px 8px;
+  border-radius:16px;
+  background:linear-gradient(180deg,#ef4444 0%,#dc2626 52%,#b91c1c 100%);
+  color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 2px 6px rgba(127,29,29,.28);
+  white-space:nowrap;
+}
+#ind-bar .ind-marcar:hover{filter:brightness(1.04)}
+#ind-bar .ind-marcar[aria-pressed="true"]{
+  background:linear-gradient(180deg,#b91c1c 0%,#991b1b 100%);
+  box-shadow:0 0 0 3px rgba(220,38,38,.35),0 4px 10px rgba(127,29,29,.28);
+}
+#ind-bar .ind-marcar-ico{
+  width:28px;height:28px;border-radius:50%;
+  display:grid;place-items:center;
+  background:#fff;color:#dc2626;font-weight:900;font-size:16px;line-height:1;
+}
+#ind-bar .ind-marcar-txt{font-weight:800;font-size:14px;line-height:1;color:#fff}
 #ind-bar .ind-chip{
   appearance:none;border:1px solid rgba(40,60,80,.16);cursor:pointer;
   flex:0 0 auto;white-space:nowrap;
@@ -231,6 +253,7 @@ body.night #ind-bar .ind-ver{background:rgba(255,255,255,.08);color:#eef3f8}
 body.night #ind-bar .ind-ver-cargo,
 body.night #ind-card .ind-meta{color:#c5d0e0}
 body.night #ind-bar .ind-chip{background:#2a3340;color:#eef3f8;border-color:rgba(180,200,230,.2)}
+body.night #ind-bar .ind-marcar{color:#fff}
 body.night #ind-card .ind-ementa{color:#eef3f8}
 
 @media (max-width:960px){
@@ -242,16 +265,48 @@ body.night #ind-card .ind-ementa{color:#eef3f8}
   #ind-bar .ind-ver{min-height:52px;padding:4px 8px 4px 4px}
   #ind-bar .ind-avatar{width:40px;height:40px;font-size:12px}
   #ind-bar .ind-ver-nome{font-size:13px}
-  #ind-bar .ind-filters{flex:1 1 100%;order:3}
+  #ind-bar .ind-filters{flex:1 1 100%;order:4}
+  #ind-bar .ind-marcar{order:3;min-height:52px;padding:4px 12px 4px 6px;border-radius:14px}
+  #ind-bar .ind-marcar-ico{width:24px;height:24px;font-size:14px}
+  #ind-bar .ind-marcar-txt{font-size:13px}
   #ind-card{width:calc(100vw - 16px);bottom:calc(var(--sec-h,96px) + 8px)}
   #ind-card .ind-card-sheet{max-height:min(42vh, 320px);padding:12px 38px 12px 12px}
   #ind-card h2{font-size:14.5px}
   #ind-card .ind-ementa{font-size:13px}
 }
 @media (max-width:520px){
-  :root{--sec-h:92px;--bar-only-h:84px}
+  :root{--sec-h:132px;--bar-only-h:124px}
+  #ind-bar .ind-hud{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto;
+    grid-template-areas:
+      "brand brand"
+      "ver marcar"
+      "filters filters";
+    align-items:center;
+    gap:8px;
+  }
+  #ind-bar .ind-brand{
+    grid-area:brand;
+    width:auto;
+    justify-self:start;
+    height:36px;
+    min-width:0;
+    padding:0 12px;
+  }
+  #ind-bar .ind-vereadores{grid-area:ver;min-width:0}
+  #ind-bar .ind-ver{width:100%;min-height:48px}
   #ind-bar .ind-brand .sub{display:none}
   #ind-bar .ind-ver-cargo{display:none}
+  #ind-bar .ind-ver-nome{white-space:nowrap}
+  #ind-bar .ind-marcar{
+    grid-area:marcar;
+    width:auto;
+    margin-left:0;
+    min-height:48px;
+    padding:4px 10px 4px 6px;
+  }
+  #ind-bar .ind-filters{grid-area:filters;order:0}
 }
 @supports (padding:max(0px)){
   #ind-bar{bottom:max(8px,env(safe-area-inset-bottom))}

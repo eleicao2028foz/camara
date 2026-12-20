@@ -1,4 +1,4 @@
-/* Relatar problema: botão, mira, cartão de tipo e marcador em análise. */
+/* Enviar demanda: mira, cartão de tipo e marcador em análise. */
 #relato-ui{
   position:absolute;inset:0;z-index:12;pointer-events:none;
   font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
@@ -41,7 +41,8 @@ body.relato-pick #map, body.relato-pick .maplibregl-canvas{cursor:crosshair !imp
   border:1px solid rgba(40,36,28,.2);
   box-shadow:0 10px 28px rgba(0,0,0,.28);
 }
-#relato-sheet h2{margin:0 0 10px;font-size:16px}
+#relato-sheet h2{margin:0 0 4px;font-size:16px}
+#relato-sheet .relato-sheet-lead{margin:0 0 10px;font-size:13px;font-weight:650;color:#5c5348}
 #relato-tipos{display:flex;flex-wrap:wrap;gap:8px}
 .relato-tipo{
   border-radius:999px;padding:9px 12px;
@@ -135,34 +136,11 @@ body.night #relato-bar, body.night #relato-sheet, body.night #relato-card{
   background:linear-gradient(180deg,rgba(40,48,62,.96),rgba(28,34,46,.97));
   color:#eef3f8;border-color:rgba(180,200,230,.18);
 }
-#relato-fab{
-  position:absolute;
-  right:calc(12px + env(safe-area-inset-right,0px));
-  bottom:calc(var(--sec-h,108px) + 34px);
-  z-index:11;
-  display:flex;align-items:center;gap:7px;
-  border:0;cursor:pointer;
-  padding:8px 12px 8px 8px;
-  border-radius:999px;
-  background:#c56a12;color:#fff;
-  font:800 13px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  box-shadow:0 6px 16px rgba(0,0,0,.28);
-}
-#relato-fab .relato-fab-ico{
-  width:22px;height:22px;border-radius:50%;
-  display:grid;place-items:center;
-  background:#fff;color:#c56a12;font-weight:900;
-}
-#relato-fab[aria-pressed="true"]{background:#8a4b08}
-body:has(#ind-card:not([hidden])) #relato-fab,
-body:has(#relato-sheet:not([hidden])) #relato-fab,
-body:has(#relato-card:not([hidden])) #relato-fab,
-body.relato-pick #relato-fab{display:none}
-body.voo-ativo #relato-ui, body.voo-ativo #relato-fab{display:none !important}
+body.night #relato-sheet .relato-sheet-lead{color:#c5d0e0}
+body.voo-ativo #relato-ui{display:none !important}
 
 @media (max-width:960px){
   #relato-bar{flex-wrap:wrap;justify-content:center;top:calc(8px + env(safe-area-inset-top,0px))}
   #relato-bar p{white-space:normal;text-align:center;width:100%}
   #relato-sheet,#relato-card{bottom:calc(var(--sec-h,96px) + 8px)}
-  #relato-fab{right:8px;bottom:calc(var(--sec-h,96px) + 28px);font-size:12px;padding:7px 10px 7px 7px}
 }
