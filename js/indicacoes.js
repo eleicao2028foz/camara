@@ -5,7 +5,7 @@
   const VEREADORES = [
     {
       id: 'evandro',
-      botao: 'Ver. Evandro',
+      botao: 'Vereador Evandro',
       nome: 'Evandro Ferreira',
       cargo: 'Presidente da Câmara',
       arquivo: 'data/indicacoes-evandro.json?v=ind-camara-v7'
