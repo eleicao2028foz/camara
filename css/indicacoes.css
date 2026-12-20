@@ -165,15 +165,16 @@
 .ind-pin-ring{
   position:absolute;left:50%;bottom:1px;width:13px;height:5px;margin-left:-6.5px;
   border-radius:50%;
-  border:1.5px solid color-mix(in srgb, var(--pin,#2ec4ff) 75%, #fff);
-  box-shadow:0 0 4px color-mix(in srgb, var(--pin,#2ec4ff) 45%, transparent);
+  border:1.5px solid rgba(29,78,216,.55);
+  background:rgba(59,130,246,.18);
+  box-shadow:0 0 4px rgba(29,78,216,.28);
   pointer-events:none;
 }
 .ind-pin-stem{
   position:absolute;left:50%;bottom:4px;width:2.5px;height:15px;margin-left:-1.25px;
   border-radius:2px;
-  background:linear-gradient(180deg,#f4fbff 0%, #9ad8f5 40%, #3a8fbe 100%);
-  box-shadow:0 0 3px rgba(80,200,255,.35);
+  background:linear-gradient(180deg,#3B82F6 0%, #1D4ED8 55%, #1E40AF 100%);
+  box-shadow:0 0 3px rgba(29,78,216,.35);
   pointer-events:none;
 }
 .ind-pin-ball-wrap{
@@ -186,10 +187,11 @@
   width:11px;height:11px;margin:1px auto 0;
   border-radius:50%;
   background:
-    radial-gradient(circle at 32% 28%, #ffffff 0%, #f4fbff 14%, var(--pin,#2ec4ff) 46%, color-mix(in srgb, var(--pin,#2ec4ff) 55%, #08344f) 100%);
+    radial-gradient(circle at 32% 28%, #ffffff 0%, #dbeafe 16%, #3B82F6 48%, #1D4ED8 100%);
+  border:1px solid rgba(255,255,255,.9);
   box-shadow:
-    0 0 5px color-mix(in srgb, var(--pin,#2ec4ff) 60%, transparent),
-    inset -1.5px -2px 3px rgba(8,30,50,.28),
+    0 0 5px rgba(29,78,216,.45),
+    inset -1.5px -2px 3px rgba(15,40,110,.28),
     inset 1px 1px 2px rgba(255,255,255,.55);
   animation:ind-ball-glow 2.6s ease-in-out infinite;
 }
@@ -205,14 +207,16 @@
   transform:scale(1.16);
 }
 .ind-pin.is-selected .ind-pin-ring{
-  box-shadow:0 0 0 3px rgba(255,255,255,.7), 0 0 12px var(--pin,#2ec4ff);
+  border-color:#1D4ED8;
+  box-shadow:0 0 0 2px rgba(255,255,255,.85), 0 0 8px rgba(29,78,216,.55);
 }
 .ind-pin.is-selected .ind-pin-ball{
-  filter:brightness(1.12);
+  filter:brightness(1.08);
+  box-shadow:0 0 0 1.5px #fff, 0 0 8px rgba(29,78,216,.6), inset -1.5px -2px 3px rgba(15,40,110,.28);
 }
 @keyframes ind-ball-glow{
-  0%,100%{box-shadow:0 0 8px color-mix(in srgb, var(--pin,#2ec4ff) 55%, transparent), inset -3px -4px 6px rgba(8,30,50,.28), inset 2px 2px 4px rgba(255,255,255,.55)}
-  50%{box-shadow:0 0 14px color-mix(in srgb, var(--pin,#2ec4ff) 85%, transparent), inset -3px -4px 6px rgba(8,30,50,.28), inset 2px 2px 4px rgba(255,255,255,.7)}
+  0%,100%{box-shadow:0 0 4px rgba(29,78,216,.35), inset -1.5px -2px 3px rgba(15,40,110,.28), inset 1px 1px 2px rgba(255,255,255,.55)}
+  50%{box-shadow:0 0 8px rgba(59,130,246,.55), inset -1.5px -2px 3px rgba(15,40,110,.28), inset 1px 1px 2px rgba(255,255,255,.7)}
 }
 @media (prefers-reduced-motion:reduce){
   .ind-pin-ball{animation:none}
