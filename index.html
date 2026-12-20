@@ -2,19 +2,20 @@
 <html lang="pt-BR"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:,">
-<title>Foz — Cidade em movimento</title>
-<meta name="description" content="Mapa de Foz do Iguaçu com ônibus animados pelos horários cadastrados e pelo relógio local do dispositivo. Posições simuladas, sem GPS ao vivo.">
+<title>Câmara Municipal de Foz do Iguaçu — Indicações no mapa</title>
+<meta name="description" content="Mapa 3D da Câmara Municipal de Foz do Iguaçu com as indicações do SAPL, secretarias e a cidade em movimento.">
 <link rel="stylesheet" href="css/maplibre-gl.css?v=4.7.1">
 <link rel="stylesheet" href="css/app.css?v=app-v2">
-<link rel="stylesheet" href="css/barra-secretarias.css?v=admin-barra-v10">
-<link rel="stylesheet" href="css/noite.css?v=noite-auto-v11">
-<link rel="stylesheet" href="css/noticias-secretaria.css?v=noticias-barra-v14">
+<link rel="stylesheet" href="css/barra-secretarias.css?v=camara-drawer-v1">
+<link rel="stylesheet" href="css/noite.css?v=noite-auto-v12">
+<link rel="stylesheet" href="css/noticias-secretaria.css?v=camara-news-v1">
 <link rel="stylesheet" href="css/secretarias-painel.css?v=sec-painel-v2">
-<link rel="stylesheet" href="css/termometro-secretarias.css?v=termometro-sec-v2">
+<link rel="stylesheet" href="css/termometro-secretarias.css?v=termometro-drawer-v1">
+<link rel="stylesheet" href="css/indicacoes.css?v=ind-camara-v1">
 <link rel="stylesheet" href="css/historico-predios.css?v=hist-predios-v4">
 <link rel="stylesheet" href="css/clima.css?v=clima-auto-v14">
 <link rel="stylesheet" href="css/clima-barra.css?v=clima-barra-v15">
-<link rel="stylesheet" href="css/transito.css?v=transito-v12">
+<link rel="stylesheet" href="css/transito.css?v=camara-traf-v1">
 <link rel="stylesheet" href="css/marcos-3d.css?v=marcos-v3">
 </head>
 <body>
@@ -29,7 +30,7 @@
 <p>Ruas, rios e limites originais preservados. Construções sobre as ruas removidas em ambos os modos. Antes = visual técnico bege.</p>
 </details></template>
 
-<nav id="sec-bar" aria-label="Secretarias da Prefeitura de Foz">
+<nav id="sec-bar" aria-label="Secretarias da Prefeitura de Foz" aria-hidden="true">
   <div class="sec-tooltip" role="status"></div>
   <div id="sec-termometro" class="sec-term" role="meter" aria-valuemin="0" aria-valuemax="100" tabindex="0">
     <div class="sec-term-shell" aria-hidden="true">
@@ -49,6 +50,7 @@
         <div class="title">Secretarias</div>
         <div class="sub">Prefeitura de Foz</div>
       </div>
+      <button type="button" class="sec-drawer-close" aria-label="Fechar secretarias">×</button>
       <div class="sec-vdiv"></div>
       <div class="sec-btns">
           <button type="button" class="sec-item" data-id="prefeitura" aria-label="Prefeitura (Gabinete)" data-tooltip="Prefeitura (Gabinete)">
@@ -278,6 +280,35 @@
     </div>
   </div>
 </nav>
+<nav id="ind-bar" aria-label="Indicações da Câmara Municipal">
+  <div class="ind-hud">
+    <div class="ind-brand">
+      <div class="title">Indicações</div>
+      <div class="sub">Câmara · SAPL</div>
+    </div>
+    <div class="ind-vereadores">
+      <button type="button" class="ind-ver" data-id="evandro" aria-pressed="false" aria-label="Indicações do Vereador Evandro Ferreira">
+        <span class="ind-avatar" aria-hidden="true">EF</span>
+        <span class="ind-ver-txt">
+          <span class="ind-ver-nome">Ver. Evandro</span>
+          <span class="ind-ver-cargo">Presidente da Câmara</span>
+        </span>
+        <span class="ind-count">117</span>
+      </button>
+    </div>
+    <div class="ind-filters" hidden></div>
+  </div>
+</nav>
+<aside id="ind-card" hidden role="dialog" aria-labelledby="ind-card-title" aria-modal="false">
+  <div class="ind-card-sheet">
+    <p class="ind-kicker"></p>
+    <h2 id="ind-card-title"></h2>
+    <p class="ind-meta"></p>
+    <p class="ind-ementa"></p>
+    <a class="ind-sapl" href="#" target="_blank" rel="noopener">Abrir no SAPL</a>
+    <button type="button" class="ind-close" aria-label="Fechar indicação">×</button>
+  </div>
+</aside>
 <aside id="news-strip" hidden aria-live="polite">
   <div class="news-panel">
     <div class="news-hat" aria-hidden="true"></div>
@@ -355,11 +386,11 @@
 <script src="js/maplibre-gl.js?v=4.7.1"></script>
 <script src="js/pmtiles.js?v=pm-v1"></script>
 <script src="js/civic-usuario.js?v=janelas-civico-v16"></script>
-<script src="js/app-usuario.js?v=app-v2"></script>
-<script src="js/barra-secretarias.js?v=termometro-sec-v1"></script>
+<script src="js/app-usuario.js?v=camara-centro-v1"></script>
+<script src="js/barra-secretarias.js?v=camara-drawer-v1"></script>
 <script src="js/noite.js?v=noite-auto-v11"></script>
 <script src="js/noticias-secretaria.js?v=noticias-barra-v15"></script>
-<script src="js/termometro-secretarias.js?v=termometro-sec-v2"></script>
+<script src="js/termometro-secretarias.js?v=termometro-drawer-v1"></script>
 <script src="js/historico-predios.js?v=hist-predios-v4"></script>
 <script src="js/secretarias-painel.js?v=sec-painel-v3"></script>
 <script src="js/clima.js?v=clima-barra-v15"></script>
@@ -393,4 +424,6 @@
 <script>window.AVIAO_CONFIG = { botao: false, arvoresVoo: false };</script>
 <script src="aviao-pilotavel.js?v=aviao-v3"></script>
 <script src="js/aviao-botao.js?v=aviao-v1"></script>
+<script src="js/sec-drawer.js?v=camara-drawer-v1"></script>
+<script src="js/indicacoes.js?v=ind-camara-v1"></script>
 </body></html>

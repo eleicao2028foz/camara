@@ -1,4 +1,4 @@
-/* Automatic night look for the secretarias bar (no toggle control). */
+/* Automatic night look for the secretarias drawer (no toggle control). */
 #sec-bar.night .sec-hud{
   background:linear-gradient(180deg,rgba(40,48,62,.94) 0%,rgba(28,34,46,.96) 55%,rgba(22,26,36,.97) 100%);
   border-color:rgba(180,200,230,.18);
@@ -8,4 +8,7 @@
 #sec-bar.night .sec-item.is-active .sec-label{color:#fff}
 #sec-bar.night .sec-tooltip{background:linear-gradient(180deg,#4a5566 0%,#2c3440 100%)}
 #sec-bar.night .sec-tooltip:after{border-top-color:#2c3440}
+#sec-bar.night .sec-item{background:rgba(255,255,255,.06)}
+#sec-bar.night .sec-item.is-active{background:rgba(255,255,255,.14)}
+#sec-bar.night .sec-drawer-close{background:rgba(255,255,255,.12);color:#e8eef6}
 body.night,body.night #map{background:#12192c}
