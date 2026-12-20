@@ -11,7 +11,8 @@
 <link rel="stylesheet" href="css/noticias-secretaria.css?v=camara-news-v1">
 <link rel="stylesheet" href="css/secretarias-painel.css?v=sec-painel-v2">
 <link rel="stylesheet" href="css/termometro-secretarias.css?v=termometro-drawer-v1">
-<link rel="stylesheet" href="css/indicacoes.css?v=ind-camara-v4">
+<link rel="stylesheet" href="css/indicacoes.css?v=ind-camara-v5">
+<link rel="stylesheet" href="css/relatar-problema.css?v=relato-v1">
 <link rel="stylesheet" href="css/historico-predios.css?v=hist-predios-v4">
 <link rel="stylesheet" href="css/clima.css?v=clima-auto-v14">
 <link rel="stylesheet" href="css/clima-barra.css?v=clima-barra-v15">
@@ -309,6 +310,38 @@
     <button type="button" class="ind-close" aria-label="Fechar indicação">×</button>
   </div>
 </aside>
+<div id="relato-ui">
+  <div id="relato-bar" hidden>
+    <p>Toque no mapa para marcar o problema</p>
+    <button type="button" id="relato-gps">Usar meu GPS</button>
+    <button type="button" id="relato-cancel-pick">Cancelar</button>
+  </div>
+  <div id="relato-toast" hidden role="status">Relato enviado para análise!</div>
+  <section id="relato-sheet" hidden aria-label="Tipo de problema">
+    <h2>Qual é o problema?</h2>
+    <div id="relato-tipos">
+      <button type="button" class="relato-tipo" data-id="buraco">Buraco</button>
+      <button type="button" class="relato-tipo" data-id="iluminacao">Iluminação</button>
+      <button type="button" class="relato-tipo" data-id="transito">Trânsito / Sinalização</button>
+      <button type="button" class="relato-tipo" data-id="limpeza">Limpeza / Lixo</button>
+      <button type="button" class="relato-tipo" data-id="mato">Mato / Praça</button>
+      <button type="button" class="relato-tipo" data-id="outro">Outro</button>
+    </div>
+    <input id="relato-outro" type="text" maxlength="80" placeholder="Qual é o problema? (opcional)" hidden>
+    <div id="relato-sheet-actions">
+      <button type="button" id="relato-enviar" disabled>Enviar relato</button>
+      <button type="button" id="relato-cancel-sheet">Cancelar</button>
+    </div>
+  </section>
+  <aside id="relato-card" hidden>
+    <h2></h2>
+    <p class="relato-texto" hidden></p>
+    <p class="relato-quando"></p>
+    <p class="relato-status"></p>
+    <button type="button" id="relato-remover">Remover relato de teste</button>
+    <button type="button" id="relato-card-close" aria-label="Fechar relato">×</button>
+  </aside>
+</div>
 <aside id="news-strip" hidden aria-live="polite">
   <div class="news-panel">
     <div class="news-hat" aria-hidden="true"></div>
@@ -425,5 +458,6 @@
 <script src="aviao-pilotavel.js?v=aviao-v3"></script>
 <script src="js/aviao-botao.js?v=aviao-v1"></script>
 <script src="js/sec-drawer.js?v=camara-drawer-v1"></script>
-<script src="js/indicacoes.js?v=ind-camara-v4"></script>
+<script src="js/indicacoes.js?v=ind-camara-v5"></script>
+<script src="js/relatar-problema.js?v=relato-v1"></script>
 </body></html>

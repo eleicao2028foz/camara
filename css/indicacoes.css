@@ -136,117 +136,80 @@
 /* Root do Marker: só o MapLibre posiciona. Sem position/transform/perspective aqui. */
 .maplibregl-marker.ind-marker{
   z-index:4;
-  width:52px;
-  height:88px;
+  width:44px;
+  height:68px;
   background:none;
   border:0;
   padding:0;
   margin:0;
 }
 .ind-pin{
-  width:52px;height:88px;
+  width:44px;height:68px;
   border:0;padding:0;margin:0;background:none;cursor:pointer;
   position:relative;
   display:block;
-  transform:scale(var(--ind-pin-scale, 1));
-  transform-origin:50% 100%;
   -webkit-tap-highlight-color:transparent;
 }
-.ind-gym-shadow{
-  position:absolute;left:50%;bottom:0;width:12px;height:4px;margin-left:-6px;
+.ind-pin-shadow{
+  position:absolute;left:50%;bottom:1px;width:22px;height:8px;margin-left:-11px;
   border-radius:50%;
-  background:rgba(12,24,36,.42);
+  background:radial-gradient(ellipse at center, rgba(10,30,50,.38), rgba(10,30,50,0) 72%);
   pointer-events:none;
 }
-.ind-gym-tower{
-  position:absolute;left:50%;bottom:2px;
-  width:20px;height:42px;margin-left:-10px;
-  clip-path:polygon(28% 0, 72% 0, 100% 14%, 66% 100%, 34% 100%, 0 14%);
-  background:
-    linear-gradient(90deg,#6d8296 0%,#ffffff 32%,#e7eef5 55%,#8aa0b3 100%);
-  box-shadow:inset 1px 0 0 rgba(255,255,255,.7), inset -1px 0 0 rgba(40,60,80,.25);
+.ind-pin-ring{
+  position:absolute;left:50%;bottom:3px;width:18px;height:7px;margin-left:-9px;
+  border-radius:50%;
+  border:2px solid color-mix(in srgb, var(--pin,#2ec4ff) 80%, #fff);
+  box-shadow:0 0 8px color-mix(in srgb, var(--pin,#2ec4ff) 70%, transparent);
   pointer-events:none;
 }
-.ind-gym-tower:before{
-  content:"";
-  position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;
-  background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(90,110,130,.25));
-}
-.ind-gym-band{
-  position:absolute;left:6%;right:6%;top:12px;height:3px;
-  background:linear-gradient(90deg,rgba(70,90,110,.2),#fff,rgba(70,90,110,.28));
-  box-shadow:0 1px 0 rgba(40,55,70,.25);
+.ind-pin-stem{
+  position:absolute;left:50%;bottom:8px;width:4px;height:28px;margin-left:-2px;
+  border-radius:2px;
+  background:linear-gradient(180deg,#f4fbff 0%, #9ad8f5 40%, #3a8fbe 100%);
+  box-shadow:0 0 6px rgba(80,200,255,.45);
   pointer-events:none;
 }
-.ind-gym-band-2{top:25px;height:2px;opacity:.9}
-.ind-gym-top{
-  position:absolute;left:50%;top:0;
-  width:48px;height:42px;margin-left:-24px;
-  perspective:110px;
+.ind-pin-ball-wrap{
+  position:absolute;left:50%;top:2px;width:28px;height:28px;margin-left:-14px;
   pointer-events:none;
-  animation:ind-bob 2.6s ease-in-out infinite;
 }
-.ind-gym-orbit{
-  position:relative;
+.ind-pin-ball{
   display:block;
-  width:100%;height:100%;
-  transform-style:preserve-3d;
-  animation:ind-spin 3.6s linear infinite;
-}
-.ind-gym-ring{
-  position:absolute;left:1px;right:1px;top:13px;height:20px;
-  border:3px solid #f4fbff;
+  position:relative;
+  width:22px;height:22px;margin:3px auto 0;
   border-radius:50%;
-  transform:rotateX(64deg);
+  background:
+    radial-gradient(circle at 32% 28%, #ffffff 0%, #f4fbff 14%, var(--pin,#2ec4ff) 46%, color-mix(in srgb, var(--pin,#2ec4ff) 55%, #08344f) 100%);
   box-shadow:
-    0 0 0 1.5px var(--pin,#2ec4ff),
-    0 0 10px color-mix(in srgb, var(--pin,#2ec4ff) 75%, transparent);
-  pointer-events:none;
+    0 0 10px color-mix(in srgb, var(--pin,#2ec4ff) 70%, transparent),
+    inset -3px -4px 6px rgba(8,30,50,.28),
+    inset 2px 2px 4px rgba(255,255,255,.55);
+  animation:ind-ball-glow 2.6s ease-in-out infinite;
 }
-.ind-gym-ring-b{
-  top:9px;left:7px;right:7px;height:24px;
-  border-width:2.5px;
-  border-color:color-mix(in srgb, var(--pin,#2ec4ff) 70%, #fff);
-  transform:rotateX(64deg) rotateZ(62deg);
-  opacity:1;
-}
-.ind-gym-crystal{
-  position:absolute;left:50%;top:5px;
-  width:16px;height:22px;margin-left:-8px;
-  clip-path:polygon(50% 0, 100% 32%, 72% 100%, 28% 100%, 0 32%);
-  background:linear-gradient(155deg,#ffffff 0%, var(--pin,#2ec4ff) 38%, #083a5c 100%);
-  box-shadow:0 0 10px color-mix(in srgb, var(--pin,#2ec4ff) 75%, transparent);
-  pointer-events:none;
-}
-.ind-gym-crystal:after{
+.ind-pin-ball:after{
   content:"";
-  position:absolute;inset:0;
-  clip-path:polygon(50% 0, 100% 36%, 50% 48%, 0 36%);
-  background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,0));
+  position:absolute;left:6px;top:5px;
+  width:7px;height:5px;border-radius:50%;
+  background:rgba(255,255,255,.78);
+  pointer-events:none;
 }
-.ind-pin:hover,
-.ind-pin.is-selected{
-  transform:scale(calc(var(--ind-pin-scale, 1) * 1.16));
-  z-index:2;
+.ind-pin:hover .ind-pin-ball-wrap,
+.ind-pin.is-selected .ind-pin-ball-wrap{
+  transform:scale(1.16);
 }
-.ind-pin.is-selected .ind-gym-crystal,
-.ind-pin:hover .ind-gym-crystal{
-  filter:brightness(1.22);
-  box-shadow:0 0 12px color-mix(in srgb, var(--pin,#2ec4ff) 80%, #fff);
+.ind-pin.is-selected .ind-pin-ring{
+  box-shadow:0 0 0 3px rgba(255,255,255,.7), 0 0 12px var(--pin,#2ec4ff);
 }
-.ind-pin.is-selected .ind-gym-ring{
-  box-shadow:0 0 10px color-mix(in srgb, var(--pin,#2ec4ff) 75%, #fff);
+.ind-pin.is-selected .ind-pin-ball{
+  filter:brightness(1.12);
 }
-@keyframes ind-spin{
-  from{transform:rotateY(0deg)}
-  to{transform:rotateY(360deg)}
-}
-@keyframes ind-bob{
-  0%,100%{transform:translateY(0)}
-  50%{transform:translateY(-3px)}
+@keyframes ind-ball-glow{
+  0%,100%{box-shadow:0 0 8px color-mix(in srgb, var(--pin,#2ec4ff) 55%, transparent), inset -3px -4px 6px rgba(8,30,50,.28), inset 2px 2px 4px rgba(255,255,255,.55)}
+  50%{box-shadow:0 0 14px color-mix(in srgb, var(--pin,#2ec4ff) 85%, transparent), inset -3px -4px 6px rgba(8,30,50,.28), inset 2px 2px 4px rgba(255,255,255,.7)}
 }
 @media (prefers-reduced-motion:reduce){
-  .ind-gym-orbit,.ind-gym-top{animation:none}
+  .ind-pin-ball{animation:none}
 }
 
 body.night #ind-bar .ind-hud,
