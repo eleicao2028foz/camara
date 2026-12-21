@@ -253,6 +253,7 @@
     loadAll().then(function () {
       fillCounts();
       hook();
+      setAtivo('evandro');
       if (typeof window.__fozBarPad === 'function') window.__fozBarPad();
       window.__FOZ_INDICACOES__ = {
         vereadores: VEREADORES,
