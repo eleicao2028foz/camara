@@ -3,6 +3,9 @@
   'use strict';
 
   const STORE_KEY = 'foz-relatos-problema-v1';
+  const LIMITE_KEY = 'foz-demandas-dia-v1';
+  const LIMITE_DIA = 5;
+  const MSG_LIMITE = 'Você já atingiu o limite de 5 demandas por hoje. Tente novamente amanhã.';
   const TIPOS = [
     { id: 'buraco', label: 'Buraco', icon: '🕳' },
     { id: 'iluminacao', label: 'Iluminação', icon: '💡' },
@@ -50,7 +53,47 @@
     el.textContent = msg;
     el.hidden = false;
     clearTimeout(toast._t);
-    toast._t = setTimeout(function () { el.hidden = true; }, 2200);
+    toast._t = setTimeout(function () { el.hidden = true; }, 2800);
+  }
+
+  function diaLocal(d) {
+    const dt = d || new Date();
+    const m = String(dt.getMonth() + 1).padStart(2, '0');
+    const day = String(dt.getDate()).padStart(2, '0');
+    return dt.getFullYear() + '-' + m + '-' + day;
+  }
+
+  function enviadasHoje() {
+    try {
+      const raw = localStorage.getItem(LIMITE_KEY);
+      const data = raw ? JSON.parse(raw) : null;
+      if (!data || data.dia !== diaLocal()) return 0;
+      const n = Number(data.n);
+      return Number.isFinite(n) && n > 0 ? Math.floor(n) : 0;
+    } catch (e) {
+      return 0;
+    }
+  }
+
+  function registrarEnvioHoje() {
+    localStorage.setItem(LIMITE_KEY, JSON.stringify({ dia: diaLocal(), n: enviadasHoje() + 1 }));
+  }
+
+  function restantesHoje() {
+    return Math.max(0, LIMITE_DIA - enviadasHoje());
+  }
+
+  function atualizarLimite() {
+    const el = $('relato-limite');
+    if (!el) return;
+    const restam = restantesHoje();
+    el.textContent = restam > 0 ? ('Restam ' + restam + ' de ' + LIMITE_DIA + ' hoje') : MSG_LIMITE;
+  }
+
+  function limiteAtingido() {
+    if (restantesHoje() > 0) return false;
+    toast(MSG_LIMITE);
+    return true;
   }
 
   function setPicking(on) {
@@ -81,9 +124,14 @@
   }
 
   function openSheet(lngLat) {
+    if (limiteAtingido()) {
+      setPicking(false);
+      return;
+    }
     state.draft = { lng: lngLat.lng, lat: lngLat.lat };
     setPicking(false);
     closeCard();
+    atualizarLimite();
     const sheet = $('relato-sheet');
     if (sheet) sheet.hidden = false;
   }
@@ -167,6 +215,10 @@
 
   function enviar() {
     if (!state.draft || !state.tipo) return;
+    if (limiteAtingido()) {
+      atualizarLimite();
+      return;
+    }
     const texto = state.tipo === 'outro' ? String(($('relato-outro') && $('relato-outro').value) || '').trim().slice(0, 80) : '';
     const relato = {
       id: 'r-' + Date.now().toString(36),
@@ -179,6 +231,7 @@
     };
     state.relatos.push(relato);
     RelatosStore.save(state.relatos);
+    registrarEnvioHoje();
     state.draft = null;
     closeSheet();
     renderMarkers();
@@ -216,6 +269,7 @@
     b.dataset.bound = '1';
     b.addEventListener('click', function () {
       closeCard();
+      if (!state.picking && limiteAtingido()) return;
       setPicking(!state.picking);
     });
     return true;
@@ -255,7 +309,8 @@
       store: RelatosStore,
       lista: function () { return state.relatos.slice(); },
       iniciar: function () { setPicking(true); },
-      marcadores: function () { return state.markers.length; }
+      marcadores: function () { return state.markers.length; },
+      restantesHoje: restantesHoje
     };
   }
 

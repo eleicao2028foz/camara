@@ -42,7 +42,8 @@ body.relato-pick #map, body.relato-pick .maplibregl-canvas{cursor:crosshair !imp
   box-shadow:0 10px 28px rgba(0,0,0,.28);
 }
 #relato-sheet h2{margin:0 0 4px;font-size:16px}
-#relato-sheet .relato-sheet-lead{margin:0 0 10px;font-size:13px;font-weight:650;color:#5c5348}
+#relato-sheet .relato-sheet-lead{margin:0 0 4px;font-size:13px;font-weight:650;color:#5c5348}
+#relato-sheet .relato-limite{margin:0 0 10px;font-size:12px;font-weight:650;color:#6b6258}
 #relato-tipos{display:flex;flex-wrap:wrap;gap:8px}
 .relato-tipo{
   border-radius:999px;padding:9px 12px;
@@ -136,7 +137,8 @@ body.night #relato-bar, body.night #relato-sheet, body.night #relato-card{
   background:linear-gradient(180deg,rgba(40,48,62,.96),rgba(28,34,46,.97));
   color:#eef3f8;border-color:rgba(180,200,230,.18);
 }
-body.night #relato-sheet .relato-sheet-lead{color:#c5d0e0}
+body.night #relato-sheet .relato-sheet-lead,
+body.night #relato-sheet .relato-limite{color:#c5d0e0}
 body.voo-ativo #relato-ui{display:none !important}
 
 @media (max-width:960px){
