@@ -22,12 +22,22 @@
   const ENT = { ceu: hex('#55709e'), hor: hex('#f4ae72') };
   const NOI = { ceu: hex('#08112b'), hor: hex('#26365e') };
   const NUB = { ceu: hex('#8c9aa8'), hor: hex('#ccd3d9') };
-  function fase() { const n = window.__FOZ_NIGHT__; return n && typeof n.phase === 'number' && n.phase > 0 ? Math.min(1, n.phase) : 0; }
+  function fase() {
+    const v = window.__FOZ_VISUAL_TESTE__;
+    if (v && v.ativo) return v.modo === 'noite' ? 1 : 0.38;
+    const n = window.__FOZ_NIGHT__;
+    return n && typeof n.phase === 'number' && n.phase > 0 ? Math.min(1, n.phase) : 0;
+  }
   function clima() { const c = window.__FOZ_CLIMA__; return (c && c.mode) || 'sol'; }
   function voando() { const v = window.__VOO__; return !!(v && v.ativo); }
 
   /* cores do momento: dia -> entardecer (fase ~0,4) -> noite (fase 1); tempo fechado puxa para o cinza */
   function cores() {
+    const v = window.__FOZ_VISUAL_TESTE__;
+    if (v && v.ativo) {
+      if (v.modo === 'noite') return { ceu: hex('#070b1c'), hor: hex('#1a1430'), p: 1, m: 'sol' };
+      return { ceu: hex('#6a3a78'), hor: hex('#f0a060'), p: 0.38, m: 'sol' };
+    }
     const p = fase();
     let ceu, hor;
     if (p < 0.4) { const t = p / 0.4; ceu = mix(DIA.ceu, ENT.ceu, t); hor = mix(DIA.hor, ENT.hor, t); }

@@ -1,0 +1,123 @@
+/* TESTE visual: chrome escuro translúcido para Pôr do sol e Noite Neon.
+   Pinos azul royal e o botão vermelho Enviar demanda ficam iguais. */
+body.visual-teste,
+body.visual-teste #map{background:#3a2a48}
+body.visual-teste.visual-noite,
+body.visual-teste.visual-noite #map{background:#070b18}
+
+#visual-teste-toggle{
+  position:absolute;
+  top:46px;
+  right:8px;
+  z-index:9;
+  display:flex;
+  align-items:center;
+  gap:6px;
+  padding:5px 6px 5px 8px;
+  border-radius:999px;
+  pointer-events:auto;
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  background:rgba(16,12,28,.72);
+  border:1px solid rgba(255,196,140,.28);
+  box-shadow:0 8px 18px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.08);
+  backdrop-filter:blur(10px);
+}
+body.visual-noite #visual-teste-toggle{
+  border-color:rgba(255,176,72,.35);
+  box-shadow:0 8px 18px rgba(0,0,0,.45), 0 0 16px rgba(255,140,60,.12), inset 0 1px 0 rgba(255,255,255,.08);
+}
+#visual-teste-toggle .vt-badge{
+  color:#f6d7b0;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  padding:0 4px;
+}
+#visual-teste-toggle button{
+  appearance:none;
+  border:0;
+  cursor:pointer;
+  min-height:28px;
+  padding:4px 10px;
+  border-radius:999px;
+  font:inherit;
+  font-size:12px;
+  font-weight:750;
+  color:#f4e6d4;
+  background:rgba(255,255,255,.06);
+}
+#visual-teste-toggle button.is-on{
+  color:#1a1020;
+  background:linear-gradient(180deg,#ffd7a0 0%,#f0a060 100%);
+  box-shadow:0 0 10px rgba(240,160,96,.45);
+}
+body.visual-noite #visual-teste-toggle button.is-on{
+  color:#1a1020;
+  background:linear-gradient(180deg,#ffe2a0 0%,#ffb347 100%);
+  box-shadow:0 0 12px rgba(255,179,71,.5);
+}
+
+body.visual-teste #clima-chip{
+  color:#f4e6d4;
+  background:linear-gradient(180deg,rgba(28,20,40,.88) 0%,rgba(18,14,30,.92) 100%);
+  border-color:rgba(255,196,140,.22);
+  box-shadow:0 4px 12px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.08);
+}
+body.visual-teste #traf-dock .traf-rail{
+  background:linear-gradient(180deg,rgba(32,24,46,.92) 0%,rgba(18,14,30,.95) 100%);
+  box-shadow:0 6px 16px rgba(0,0,0,.4), 0 0 0 1px rgba(255,196,140,.18);
+}
+body.visual-teste #traf-dock .traf-btn{
+  background:radial-gradient(circle at 50% 32%, #3a314c 0%, #241c34 70%, #1a1428 100%);
+  color:#f0e4d4;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12), 0 2px 6px rgba(0,0,0,.35);
+}
+body.visual-teste #sec-bar .sec-hud,
+body.visual-teste #ind-bar .ind-hud,
+body.visual-teste #ind-card .ind-card-sheet{
+  background:linear-gradient(180deg,rgba(32,24,46,.94) 0%,rgba(18,14,30,.96) 100%);
+  color:#f4e6d4;
+  border-color:rgba(255,196,140,.2);
+  box-shadow:0 8px 20px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.08);
+}
+body.visual-teste #ind-bar .ind-ver{
+  background:rgba(255,255,255,.08);
+  color:#f4e6d4;
+}
+body.visual-teste #ind-bar .ind-ver-cargo,
+body.visual-teste #ind-card .ind-meta{color:#d8c8b4}
+body.visual-teste #ind-bar .ind-chip{
+  background:#2a2238;
+  color:#f4e6d4;
+  border-color:rgba(255,196,140,.2);
+}
+body.visual-teste #ind-bar .ind-marcar{
+  color:#fff;
+  background:linear-gradient(180deg,#ef4444 0%,#dc2626 52%,#b91c1c 100%);
+}
+body.visual-teste #sec-bar .sec-label{color:#f0e4d4}
+body.visual-teste #sec-bar .sec-item{background:rgba(255,255,255,.06)}
+body.visual-teste #sec-bar .sec-item.is-active{background:rgba(255,255,255,.14)}
+body.visual-teste #sec-bar .sec-drawer-close{background:rgba(255,255,255,.12);color:#f0e4d4}
+
+body.visual-teste .ind-pin-ball{
+  box-shadow:
+    0 0 0 1.5px rgba(255,255,255,.95),
+    0 0 8px rgba(29,78,216,.7),
+    inset -1.5px -2px 3px rgba(15,40,110,.28),
+    inset 1px 1px 2px rgba(255,255,255,.55);
+}
+body.visual-teste .ind-pin-stem{
+  box-shadow:0 0 6px rgba(59,130,246,.7);
+}
+
+@media (max-width:960px){
+  #visual-teste-toggle{
+    top:44px;
+    right:6px;
+    max-width:calc(100vw - 84px);
+  }
+  #visual-teste-toggle .vt-badge{display:none}
+  #visual-teste-toggle button{font-size:11px;padding:4px 8px;min-height:26px}
+}
