@@ -29,9 +29,19 @@
   }
   async function gzJson(url) { return JSON.parse(new TextDecoder().decode(await gzBuf(url))); }
 
+  function visualModo() {
+    const v = window.__FOZ_VISUAL_TESTE__;
+    return v && v.ativo ? v.modo : null;
+  }
   function nightPhase() {
+    const modo = visualModo();
+    if (modo === 'noite') return 1;
+    if (modo === 'por-do-sol') return 0;
     const n = window.__FOZ_NIGHT__;
     return n && typeof n.phase === 'number' && n.phase > 0 ? Math.min(1, n.phase) : 0;
+  }
+  function sunsetPhase() {
+    return visualModo() === 'por-do-sol' ? 1 : 0;
   }
 
   /* ---------- geometria: int16 cm + material -> + normal de face ---------- */
@@ -170,7 +180,7 @@
     }`;
   const FS = `
     precision mediump float;
-    uniform sampler2D u_pal; uniform float u_night; uniform float u_boxF;
+    uniform sampler2D u_pal; uniform float u_night; uniform float u_sunset; uniform float u_boxF;
     varying vec3 v_local; varying float v_light; varying vec2 v_uv; varying float v_seed; varying float v_mat; varying float v_up;
     float hash(vec3 p){ return fract(sin(dot(p, vec3(12.9898, 78.233, 37.719))) * 43758.5453); }
     void main(){
@@ -221,8 +231,34 @@
           if (fy >= 0.09 && fy < 0.38 && fract(along / 3.2) < 0.04) c *= 0.6;              // montante
         }
       }
+      if (u_sunset > 0.5) {
+        float hs = fract(v_seed * 0.173 + 0.31);
+        vec3 roofC = hs < 0.16 ? vec3(0.89, 0.28, 0.18) : hs < 0.30 ? vec3(0.95, 0.46, 0.20) : hs < 0.44 ? vec3(0.96, 0.74, 0.26) : hs < 0.56 ? vec3(0.90, 0.32, 0.62) : hs < 0.68 ? vec3(0.16, 0.72, 0.78) : hs < 0.80 ? vec3(0.62, 0.46, 0.88) : hs < 0.90 ? vec3(0.97, 0.94, 0.88) : vec3(0.86, 0.34, 0.28);
+        float hw = fract(v_seed * 0.419 + 0.07);
+        vec3 wallC = hw < 0.14 ? vec3(0.95, 0.56, 0.38) : hw < 0.28 ? vec3(0.96, 0.78, 0.40) : hw < 0.42 ? vec3(0.94, 0.50, 0.70) : hw < 0.56 ? vec3(0.42, 0.78, 0.84) : hw < 0.70 ? vec3(0.72, 0.60, 0.92) : hw < 0.84 ? vec3(0.97, 0.93, 0.86) : hw < 0.93 ? vec3(0.88, 0.40, 0.34) : vec3(0.98, 0.72, 0.48);
+        bool roof = v_up > 0.45 || (v_mat > 0.5 && v_mat < 1.5);
+        bool glass = v_mat > 1.5 && v_mat < 2.5;
+        if (roof) c = roofC;
+        else if (glass) c = mix(wallC, vec3(0.38, 0.52, 0.68), 0.42);
+        else c = wallC;
+      }
+      if (u_night > 0.5) {
+        float hn = fract(v_seed * 0.271 + 0.19);
+        vec3 navy = hn < 0.33 ? vec3(0.08, 0.10, 0.20) : hn < 0.66 ? vec3(0.12, 0.08, 0.22) : vec3(0.07, 0.12, 0.22);
+        bool roofN = v_up > 0.45 || (v_mat > 0.5 && v_mat < 1.5);
+        c = mix(c, navy, 0.78);
+        if (roofN) {
+          vec3 neon = hn < 0.33 ? vec3(0.95, 0.28, 0.72) : hn < 0.66 ? vec3(0.22, 0.86, 0.98) : vec3(0.98, 0.74, 0.28);
+          c = mix(c, neon, 0.18);
+        }
+      }
       vec3 day = c * v_light;
-      vec3 night = c * v_light * vec3(0.34, 0.37, 0.50);
+      if (u_sunset > 0.5) {
+        vec3 warm = c * vec3(1.20, 0.94, 0.66) * (0.58 + 0.52 * v_light);
+        vec3 cool = c * vec3(0.50, 0.38, 0.74);
+        day = mix(cool, warm, smoothstep(0.58, 0.96, v_light));
+      }
+      vec3 night = c * v_light * vec3(0.22, 0.24, 0.40);
       vec3 col = mix(day, night, u_night);
       if (luzLoja > 0.0 && u_night > 0.05 && hash(vec3(floor(along / 4.6), 3.0, v_seed)) < 0.8) {
         vec3 lw = mix(vec3(1.0, 0.86, 0.60), vec3(0.92, 0.96, 1.0), step(0.55, sd));
@@ -231,15 +267,15 @@
       bool win = v_mat > 1.5 && v_mat < 2.5 && vit == 0.0;
       if (u_boxF > 0.5 && v_mat < 0.5 && v_up < 0.5) {
         float fy = fract(v_local.y / 3.0), fx = fract((v_local.x + v_local.z) / 2.6);
-        if (v_local.y > 1.2 && fy > 0.32 && fy < 0.78 && fx > 0.22 && fx < 0.78) { win = true; col = mix(vec3(0.49, 0.61, 0.69) * v_light, vec3(0.06, 0.08, 0.13), u_night); }
+        if (v_local.y > 1.2 && fy > 0.32 && fy < 0.78 && fx > 0.22 && fx < 0.78) { win = true; col = mix(vec3(0.49, 0.61, 0.69) * v_light, vec3(0.05, 0.07, 0.14), u_night); }
       }
       if (win && u_night > 0.05) {
         vec3 cell = vec3(floor(v_local.y / 2.9), floor((v_local.x + v_local.z) / 2.4), v_seed);
-        float frac = 0.35 + 0.4 * fract(v_seed * 0.0137);
+        float frac = 0.42 + 0.38 * fract(v_seed * 0.0137);
         if (hash(cell) < frac && v_up < 0.5) {
           float hc = hash(cell + 3.1);
-          vec3 warm = hc < 0.72 ? mix(vec3(1.0, 0.78, 0.44), vec3(1.0, 0.91, 0.68), hc / 0.72) : (hc < 0.93 ? vec3(0.86, 0.93, 1.0) : vec3(0.55, 0.70, 1.0));
-          col = mix(col, warm, u_night * 0.95);
+          vec3 lit = hc < 0.40 ? mix(vec3(1.0, 0.76, 0.40), vec3(1.0, 0.90, 0.64), hc / 0.40) : hc < 0.64 ? vec3(0.32, 0.92, 1.0) : hc < 0.84 ? vec3(1.0, 0.36, 0.82) : vec3(0.96, 0.97, 1.0);
+          col = mix(col, lit, u_night * 0.96);
         }
       }
       gl_FragColor = vec4(col, 1.0);
@@ -261,7 +297,7 @@
         prog = gl.createProgram(); gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(prog);
         if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(prog));
         for (const n of ['a_pos', 'a_mat', 'a_nrm', 'a_i0', 'a_i1', 'a_i2']) L[n] = gl.getAttribLocation(prog, n);
-        for (const n of ['u_matrix', 'u_pal', 'u_night', 'u_rows', 'u_posScale', 'u_box', 'u_boxF']) L[n] = gl.getUniformLocation(prog, n);
+        for (const n of ['u_matrix', 'u_pal', 'u_night', 'u_sunset', 'u_rows', 'u_posScale', 'u_box', 'u_boxF']) L[n] = gl.getUniformLocation(prog, n);
         vbuf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, vbuf); gl.bufferData(gl.ARRAY_BUFFER, pack.geom.data, gl.STATIC_DRAW);
         ibuf = gl.createBuffer();
         tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
@@ -287,6 +323,7 @@
         gl.useProgram(prog);
         gl.uniformMatrix4fv(L.u_matrix, false, mat);
         gl.uniform1f(L.u_night, nightPhase());
+        gl.uniform1f(L.u_sunset, sunsetPhase());
         gl.uniform1f(L.u_rows, pack.rows);
         gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex); gl.uniform1i(L.u_pal, 0);
         if (is2) gl.bindVertexArray(null);

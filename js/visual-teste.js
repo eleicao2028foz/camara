@@ -19,7 +19,7 @@
   };
 
   const CLASSES = ['local', 'binario', 'coletora', 'conectora', 'especial', 'arterial', 'estrutural'];
-  const GLOW = ['estrutural', 'arterial', 'especial', 'conectora', 'coletora', 'binario'];
+  const GLOW = ['estrutural', 'arterial', 'especial', 'conectora', 'coletora', 'binario', 'local'];
 
   const SUNSET_ROOF = [
     '#e24b32', '#f0783a', '#f0a03c', '#f2c14a', '#2bb8c4', '#3aa0d8',
@@ -193,8 +193,8 @@
         layout: { 'line-cap': 'round', 'line-join': 'round' },
         paint: {
           'line-color': 'rgba(255, 176, 72, 0.28)',
-          'line-blur': ['interpolate', ['linear'], ['zoom'], 11, 1.4, 15, 3.8, 18, 6],
-          'line-width': ['interpolate', ['exponential', 2], ['zoom'], 11, wide ? 2.4 : 1.4, 14, wide ? 8 : 5, 16, wide ? 18 : 12, 18, wide ? 36 : 24],
+          'line-blur': ['interpolate', ['linear'], ['zoom'], 11, 1.4, 15, 4.6, 18, 9],
+          'line-width': ['interpolate', ['exponential', 2], ['zoom'], 11, wide ? 2.4 : 1.4, 14, wide ? 8 : 5, 16, wide ? 26 : 16, 18, wide ? 52 : 32],
           'line-opacity': 0.55
         }
       }, 'road-asphalt-' + cls);
@@ -211,7 +211,7 @@
         layout: { 'line-cap': 'round', 'line-join': 'round' },
         paint: {
           'line-color': '#ffd27a',
-          'line-width': ['interpolate', ['exponential', 2], ['zoom'], 11, 0.35, 14, 1.1, 16, 2.4, 18, 4.2],
+          'line-width': ['interpolate', ['exponential', 2], ['zoom'], 11, 0.35, 14, 1.1, 16, 3.2, 18, 6.4],
           'line-opacity': 0
         }
       });
@@ -221,8 +221,8 @@
   function paintRoads(night) {
     CLASSES.forEach(function (cls) {
       const hot = cls === 'estrutural' || cls === 'arterial' || cls === 'especial';
-      setPaint('road-asphalt-' + cls, 'line-color', night ? (hot ? '#16141c' : '#101218') : (hot ? '#241c30' : '#1c1628'));
-      setPaint('road-casing-' + cls, 'line-color', night ? (hot ? '#4a3218' : '#2a2430') : (hot ? '#6a4860' : '#4a3458'));
+      setPaint('road-asphalt-' + cls, 'line-color', night ? (hot ? '#12101a' : '#0c0e16') : (hot ? '#1c142c' : '#161022'));
+      setPaint('road-casing-' + cls, 'line-color', night ? (hot ? '#6a4420' : '#3a2c28') : (hot ? '#7a4a68' : '#4e3860'));
     });
     ['coletora', 'conectora', 'especial', 'arterial', 'estrutural'].forEach(function (cls) {
       setPaint('road-centerdash-' + cls, 'line-color', night ? '#ffd27a' : '#f3d7a4');
@@ -231,35 +231,35 @@
     GLOW.forEach(function (cls) {
       const hot = cls === 'estrutural' || cls === 'arterial';
       setPaint('visual-glow-' + cls, 'line-color', night
-        ? (hot ? 'rgba(255, 176, 64, 0.55)' : 'rgba(255, 168, 70, 0.32)')
-        : (hot ? 'rgba(255, 168, 96, 0.28)' : 'rgba(232, 140, 120, 0.16)'));
-      setPaint('visual-glow-' + cls, 'line-opacity', night ? (hot ? 0.85 : 0.55) : (hot ? 0.5 : 0.28));
+        ? (hot ? 'rgba(255, 176, 64, 0.78)' : 'rgba(255, 168, 70, 0.52)')
+        : (hot ? 'rgba(255, 168, 96, 0.42)' : 'rgba(232, 140, 120, 0.24)'));
+      setPaint('visual-glow-' + cls, 'line-opacity', night ? (hot ? 0.95 : 0.72) : (hot ? 0.62 : 0.38));
       setLayout('visual-glow-' + cls, 'visibility', 'visible');
     });
     CLASSES.forEach(function (cls) {
       const hot = cls === 'estrutural' || cls === 'arterial' || cls === 'especial';
       setPaint('visual-core-' + cls, 'line-color', night ? (hot ? '#ffe2a0' : '#f0c070') : '#f6d7a8');
-      setPaint('visual-core-' + cls, 'line-opacity', night ? (hot ? 0.82 : 0.38) : (hot ? 0.28 : 0.08));
+      setPaint('visual-core-' + cls, 'line-opacity', night ? (hot ? 0.92 : 0.58) : (hot ? 0.42 : 0.16));
     });
   }
 
   function paintLand(night) {
-    const paper = night ? '#070b18' : '#2c2238';
+    const paper = night ? '#070b18' : '#2a1e38';
     setPaint('paper', 'background-color', paper);
     setPaint('paper', 'background-pattern', null);
     setPaint('cartographic-land', 'fill-pattern', null);
-    setPaint('cartographic-land', 'fill-color', night ? '#0a1020' : '#2a2236');
+    setPaint('cartographic-land', 'fill-color', night ? '#0a1020' : '#322844');
     setPaint('cartographic-rural', 'fill-pattern', null);
-    setPaint('cartographic-rural', 'fill-color', night ? '#08101c' : '#261e32');
+    setPaint('cartographic-rural', 'fill-color', night ? '#08101c' : '#2c243c');
     ['urban-grass', 'municipal-green', 'squares'].forEach(function (id, i) {
       setPaint(id, 'fill-pattern', null);
       setPaint(id, 'fill-color', night
-        ? ['#0a2218', '#081c14', '#0c261c'][i]
-        : ['#16382c', '#123228', '#1a4032'][i]);
+        ? ['#0a1020', '#0c1a16', '#101828'][i]
+        : ['#3a3154', '#2a4034', '#3e3458'][i]);
       setPaint(id, 'fill-opacity', 1);
     });
     setPaint('national-park', 'fill-pattern', null);
-    setPaint('national-park', 'fill-color', night ? '#06140e' : '#0f2a20');
+    setPaint('national-park', 'fill-color', night ? '#06140e' : '#1a3228');
     setPaint('water', 'fill-color', night ? '#04101f' : '#2c3d66');
     setPaint('secondary-streams', 'line-color', night ? '#0a2a48' : '#4a6288');
     setPaint('waterfall-reference', 'line-color', night ? '#7ad4e8' : '#d8f4f8');
@@ -317,8 +317,8 @@
   function paintLight(night) {
     try {
       map.setLight(night
-        ? { anchor: 'viewport', color: '#9eb0d8', intensity: 0.18, position: [1.15, 200, 55] }
-        : { anchor: 'viewport', color: '#ffd2a0', intensity: 0.52, position: [1.35, 235, 28] });
+        ? { anchor: 'viewport', color: '#8ea0d0', intensity: 0.14, position: [1.15, 200, 55] }
+        : { anchor: 'viewport', color: '#ffc078', intensity: 0.62, position: [1.45, 248, 18] });
     } catch (e) {}
     try {
       if (night) {
@@ -363,6 +363,7 @@
     syncToggle();
     aplicado = modo;
     window.__FOZ_VISUAL_TESTE__.modo = modo;
+    if (map) map.triggerRepaint();
   }
 
   function setModo(next) {
@@ -370,6 +371,8 @@
     modo = next;
     window.__FOZ_VISUAL_TESTE__.modo = modo;
     apply();
+    if (window.__FOZ_NIGHT__ && typeof window.__FOZ_NIGHT__.tick === 'function') window.__FOZ_NIGHT__.tick();
+    if (map) map.triggerRepaint();
   }
 
   function syncToggle() {
@@ -411,7 +414,7 @@
     guardaPintura();
     montarToggle();
     apply();
-    [400, 1200, 2500, 4500, 7000, 11000].forEach(function (ms) { setTimeout(apply, ms); });
+    [400, 1200, 2500, 4500, 7000, 11000, 16000].forEach(function (ms) { setTimeout(apply, ms); });
   }
 
   document.body.classList.add('visual-teste');

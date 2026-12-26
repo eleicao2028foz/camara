@@ -1200,7 +1200,8 @@
         const voo = !!(window.__VOO__ && window.__VOO__.ativo), z = map.getZoom();
         if (!voo && z < MIN_Z) return;
         const c = map.getCenter(), mx = 111320 * Math.cos(c.lat * DEG);
-        const nf = window.__FOZ_NIGHT__, noite = nf && typeof nf.phase === 'number' ? Math.max(0, Math.min(1, nf.phase)) : 0;
+        const vis = window.__FOZ_VISUAL_TESTE__, nf = window.__FOZ_NIGHT__;
+        const noite = vis && vis.ativo ? (vis.modo === 'noite' ? 1 : 0.28) : (nf && typeof nf.phase === 'number' ? Math.max(0, Math.min(1, nf.phase)) : 0);
         if (gl.bindVertexArray) gl.bindVertexArray(null);
         gl.useProgram(prog); gl.uniform1f(loc.n, noite);
         gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); gl.disable(gl.CULL_FACE);

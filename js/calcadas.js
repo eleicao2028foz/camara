@@ -39,6 +39,8 @@
   }
 
   function nightPhase() {
+    const v = window.__FOZ_VISUAL_TESTE__;
+    if (v && v.ativo) return v.modo === 'noite' ? 1 : 0.52;
     const n = window.__FOZ_NIGHT__;
     return n && typeof n.phase === 'number' && n.phase > 0 ? Math.min(1, n.phase) : 0;
   }
@@ -197,13 +199,17 @@
   function schedule() { clearTimeout(timer); timer = setTimeout(() => { update().catch((e) => console.warn('calcadas', e)); }, 200); }
 
   function applyNight() {
+    const vis = window.__FOZ_VISUAL_TESTE__;
     const p = Math.round(nightPhase() * 20) / 20;
-    if (p === lastNight) return;
-    lastNight = p;
+    const key = (vis && vis.ativo ? vis.modo : 'auto') + ':' + p;
+    if (key === lastNight) return;
+    lastNight = key;
+    const sunset = vis && vis.ativo && vis.modo !== 'noite';
+    const night = vis && vis.ativo && vis.modo === 'noite';
     Object.keys(CLS).forEach((cls) => {
-      map.setPaintProperty('calcada-' + cls, 'line-color', mix(DAY.calc, NIGHT.calc, p));
-      map.setPaintProperty('calcada-meiofio-' + cls, 'line-color', mix(DAY.curb, NIGHT.curb, p));
-      map.setPaintProperty('calcada-borda-' + cls, 'line-color', mix(DAY.edge, NIGHT.edge, p));
+      map.setPaintProperty('calcada-' + cls, 'line-color', night ? '#2a243c' : sunset ? '#8d7a9a' : mix(DAY.calc, NIGHT.calc, p));
+      map.setPaintProperty('calcada-meiofio-' + cls, 'line-color', night ? '#3c3454' : sunset ? '#c4b0c8' : mix(DAY.curb, NIGHT.curb, p));
+      map.setPaintProperty('calcada-borda-' + cls, 'line-color', night ? 'rgba(0,0,0,0.55)' : sunset ? 'rgba(42,24,58,0.48)' : mix(DAY.edge, NIGHT.edge, p));
     });
     const on = p > 0.05 ? 'visible' : 'none';
     map.setLayoutProperty('calcadas-luz-chao', 'visibility', on);
@@ -230,7 +236,7 @@
     ready = true;
     applyNight();
     map.on('moveend', schedule);
-    setInterval(applyNight, 3000);
+    setInterval(applyNight, 400);
     update().catch((e) => console.warn('calcadas', e));
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
