@@ -221,7 +221,9 @@
         const P = new Float32Array(16);
         for (let r = 0; r < 4; r++) { P[r] = matrix[r] * u; P[4 + r] = matrix[4 + r] * u; P[8 + r] = matrix[8 + r] * u; P[12 + r] = matrix[r] * origem.x + matrix[4 + r] * origem.y + matrix[12 + r]; }
         const cc = window.maplibregl.MercatorCoordinate.fromLngLat(map.getCenter()), cx = (cc.x - origem.x) / u, cy = -(cc.y - origem.y) / u;
-        const nf = window.__FOZ_NIGHT__, fase = nf && typeof nf.phase === 'number' ? Math.max(0, Math.min(1, nf.phase)) : 0;
+        const vis = window.__FOZ_VISUAL_TESTE__;
+        const nf = window.__FOZ_NIGHT__;
+        const fase = vis && vis.ativo ? (vis.modo === 'noite' ? 1 : 0.22) : (nf && typeof nf.phase === 'number' ? Math.max(0, Math.min(1, nf.phase)) : 0);
         if (typeof WebGL2RenderingContext !== 'undefined' && gl instanceof WebGL2RenderingContext) gl.bindVertexArray(null);
         gl.useProgram(prog); gl.uniformMatrix4fv(L.u_m, false, P); gl.uniform1f(L.u_n, fase);
         gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex); gl.uniform1i(L.u_t, 0);

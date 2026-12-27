@@ -431,7 +431,7 @@
     const c = map.getCenter(), mx = 111320 * Math.cos(c.lat * DEG);
     if (![[-54.5583, -25.5689], [-54.5752, -25.5331], [-54.5688, -25.5331], [-54.5871, -25.544], [-54.5734, -25.4974], [-54.577, -25.5362], [-54.5696, -25.4812], [-54.5527, -25.491], [-54.5558, -25.4915], [-54.5689, -25.5679], [-54.5602, -25.568], [-54.555, -25.5636], [-54.5258, -25.5595], [-54.526, -25.5628], [-54.5497, -25.5829], [-54.4957, -25.608], [-54.5654, -25.4591], [-54.5202, -25.4744], [-54.5739, -25.5189], [-54.5814, -25.5114]].some((a) => Math.hypot((a[0] - c.lng) * mx, (a[1] - c.lat) * 110574) < 4000)) return;
     carregaCidade.feito = true; clearInterval(carregaCidade.t);
-    const sc = document.createElement('script'); sc.src = 'js/cidade-3d.js?v=cidade-v2'; sc.async = true; document.head.appendChild(sc);
+    const sc = document.createElement('script'); sc.src = 'js/cidade-3d.js?v=cidade-v3-visual'; sc.async = true; document.head.appendChild(sc);
   }
   function boot() {
     const s = window.__FOZ_CITY_SIM__;
