@@ -494,7 +494,7 @@
   function applyPhase(p) {
     p = Math.max(0, Math.min(1, +p || 0));
     if (window.__FOZ_VISUAL_TESTE__ && window.__FOZ_VISUAL_TESTE__.ativo) {
-      currentPhase = window.__FOZ_VISUAL_TESTE__.modo === 'noite' ? 1 : 0.46;
+      currentPhase = window.__FOZ_VISUAL_TESTE__.modo === 'noite' ? 1 : 0.14;
       publishApi();
       if (map) map.triggerRepaint();
       return;

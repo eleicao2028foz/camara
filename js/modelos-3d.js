@@ -233,13 +233,18 @@
       }
       if (u_sunset > 0.5) {
         float hs = fract(v_seed * 0.173 + 0.31);
-        vec3 roofC = hs < 0.16 ? vec3(0.89, 0.28, 0.18) : hs < 0.30 ? vec3(0.95, 0.46, 0.20) : hs < 0.44 ? vec3(0.96, 0.74, 0.26) : hs < 0.56 ? vec3(0.90, 0.32, 0.62) : hs < 0.68 ? vec3(0.16, 0.72, 0.78) : hs < 0.80 ? vec3(0.62, 0.46, 0.88) : hs < 0.90 ? vec3(0.97, 0.94, 0.88) : vec3(0.86, 0.34, 0.28);
         float hw = fract(v_seed * 0.419 + 0.07);
-        vec3 wallC = hw < 0.14 ? vec3(0.95, 0.56, 0.38) : hw < 0.28 ? vec3(0.96, 0.78, 0.40) : hw < 0.42 ? vec3(0.94, 0.50, 0.70) : hw < 0.56 ? vec3(0.42, 0.78, 0.84) : hw < 0.70 ? vec3(0.72, 0.60, 0.92) : hw < 0.84 ? vec3(0.97, 0.93, 0.86) : hw < 0.93 ? vec3(0.88, 0.40, 0.34) : vec3(0.98, 0.72, 0.48);
+        bool torre = kind > 0.5 && kind < 0.7;
+        vec3 roofC = torre
+          ? (hs < 0.34 ? vec3(0.72, 0.70, 0.66) : hs < 0.67 ? vec3(0.78, 0.75, 0.70) : vec3(0.66, 0.64, 0.60))
+          : (hs < 0.28 ? vec3(0.62, 0.40, 0.32) : hs < 0.52 ? vec3(0.68, 0.46, 0.34) : hs < 0.72 ? vec3(0.58, 0.42, 0.34) : hs < 0.88 ? vec3(0.70, 0.64, 0.56) : vec3(0.74, 0.70, 0.64));
+        vec3 wallC = torre
+          ? (hw < 0.28 ? vec3(0.82, 0.79, 0.74) : hw < 0.52 ? vec3(0.88, 0.86, 0.82) : hw < 0.74 ? vec3(0.70, 0.66, 0.60) : hw < 0.88 ? vec3(0.66, 0.52, 0.46) : vec3(0.76, 0.74, 0.70))
+          : (hw < 0.22 ? vec3(0.82, 0.76, 0.66) : hw < 0.44 ? vec3(0.88, 0.84, 0.76) : hw < 0.64 ? vec3(0.74, 0.70, 0.64) : hw < 0.82 ? vec3(0.70, 0.60, 0.50) : vec3(0.80, 0.74, 0.66));
         bool roof = v_up > 0.45 || (v_mat > 0.5 && v_mat < 1.5);
         bool glass = v_mat > 1.5 && v_mat < 2.5;
         if (roof) c = roofC;
-        else if (glass) c = mix(wallC, vec3(0.38, 0.52, 0.68), 0.42);
+        else if (glass) c = mix(wallC, vec3(0.52, 0.58, 0.62), 0.38);
         else c = wallC;
       }
       if (u_night > 0.5) {
@@ -254,9 +259,9 @@
       }
       vec3 day = c * v_light;
       if (u_sunset > 0.5) {
-        vec3 warm = c * vec3(1.20, 0.94, 0.66) * (0.58 + 0.52 * v_light);
-        vec3 cool = c * vec3(0.50, 0.38, 0.74);
-        day = mix(cool, warm, smoothstep(0.58, 0.96, v_light));
+        vec3 warm = c * vec3(1.05, 1.00, 0.94) * (0.82 + 0.22 * v_light);
+        vec3 cool = c * vec3(0.82, 0.80, 0.78);
+        day = mix(cool, warm, smoothstep(0.52, 0.94, v_light));
       }
       vec3 night = c * v_light * vec3(0.22, 0.24, 0.40);
       vec3 col = mix(day, night, u_night);

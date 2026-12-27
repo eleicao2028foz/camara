@@ -40,7 +40,7 @@
 
   function nightPhase() {
     const v = window.__FOZ_VISUAL_TESTE__;
-    if (v && v.ativo) return v.modo === 'noite' ? 1 : 0.52;
+    if (v && v.ativo) return v.modo === 'noite' ? 1 : 0.16;
     const n = window.__FOZ_NIGHT__;
     return n && typeof n.phase === 'number' && n.phase > 0 ? Math.min(1, n.phase) : 0;
   }
@@ -207,9 +207,9 @@
     const sunset = vis && vis.ativo && vis.modo !== 'noite';
     const night = vis && vis.ativo && vis.modo === 'noite';
     Object.keys(CLS).forEach((cls) => {
-      map.setPaintProperty('calcada-' + cls, 'line-color', night ? '#2a243c' : sunset ? '#8d7a9a' : mix(DAY.calc, NIGHT.calc, p));
-      map.setPaintProperty('calcada-meiofio-' + cls, 'line-color', night ? '#3c3454' : sunset ? '#c4b0c8' : mix(DAY.curb, NIGHT.curb, p));
-      map.setPaintProperty('calcada-borda-' + cls, 'line-color', night ? 'rgba(0,0,0,0.55)' : sunset ? 'rgba(42,24,58,0.48)' : mix(DAY.edge, NIGHT.edge, p));
+      map.setPaintProperty('calcada-' + cls, 'line-color', night ? '#2a243c' : sunset ? '#c8c2b6' : mix(DAY.calc, NIGHT.calc, p));
+      map.setPaintProperty('calcada-meiofio-' + cls, 'line-color', night ? '#3c3454' : sunset ? '#ddd6ca' : mix(DAY.curb, NIGHT.curb, p));
+      map.setPaintProperty('calcada-borda-' + cls, 'line-color', night ? 'rgba(0,0,0,0.55)' : sunset ? 'rgba(58,54,48,0.28)' : mix(DAY.edge, NIGHT.edge, p));
     });
     const on = p > 0.05 ? 'visible' : 'none';
     map.setLayoutProperty('calcadas-luz-chao', 'visibility', on);

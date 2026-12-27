@@ -33,7 +33,7 @@
   }
   function nightPhase() {
     const v = window.__FOZ_VISUAL_TESTE__;
-    if (v && v.ativo) return v.modo === 'noite' ? 1 : 0.62;
+    if (v && v.ativo) return v.modo === 'noite' ? 1 : 0.18;
     const n = window.__FOZ_NIGHT__;
     return n && typeof n.phase === 'number' && n.phase > 0 ? Math.min(1, n.phase) : 0;
   }

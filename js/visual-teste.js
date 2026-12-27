@@ -22,16 +22,16 @@
   const GLOW = ['estrutural', 'arterial', 'especial', 'conectora', 'coletora', 'binario', 'local'];
 
   const SUNSET_ROOF = [
-    '#e24b32', '#f0783a', '#f0a03c', '#f2c14a', '#2bb8c4', '#3aa0d8',
-    '#e85aa0', '#f3d0ea', '#f6f1e6', '#d94a6a', '#c73d2a', '#5ec8b8'
+    '#a56b52', '#b07858', '#9c684c', '#c4b49a', '#d2c6b4', '#b7aea2',
+    '#8f735c', '#cbb89e', '#a89078', '#d8d0c4', '#9a7a62', '#c0b09a'
   ];
   const SUNSET_ROOF_TALL = [
-    '#f06a48', '#ff8a4a', '#ffc056', '#ffe08a', '#4ad4dc', '#62b8ee',
-    '#f078b8', '#ffe4f4', '#fffaf0', '#ee6a88', '#e05640', '#7ee0d0'
+    '#b8b2a8', '#c6c0b6', '#a89f94', '#d4cec4', '#9e978c', '#cfc8bc',
+    '#b3aaa0', '#ddd6cc', '#a3988c', '#c2bbb0', '#aea69c', '#d0c8bc'
   ];
   const SUNSET_WALL = [
-    '#f0c2a0', '#e8a888', '#f2d48a', '#7ec8d4', '#d48ab8', '#f4f0ea',
-    '#c9846a', '#8eb8d8', '#f0b070', '#e8d0c0', '#d07090', '#b8e0d4'
+    '#d8cbb8', '#e4d8c8', '#cfc3b2', '#c2b6a6', '#e8e0d4', '#d2c4b0',
+    '#c8b8a4', '#ddd2c2', '#b7aa9a', '#e2d6c6', '#cbbba8', '#d6c8b6'
   ];
   const NIGHT_WALL = [
     '#2a2c44', '#3a2448', '#243848', '#3a3040', '#2c3450', '#342838',
@@ -221,52 +221,52 @@
   function paintRoads(night) {
     CLASSES.forEach(function (cls) {
       const hot = cls === 'estrutural' || cls === 'arterial' || cls === 'especial';
-      setPaint('road-asphalt-' + cls, 'line-color', night ? (hot ? '#12101a' : '#0c0e16') : (hot ? '#1c142c' : '#161022'));
-      setPaint('road-casing-' + cls, 'line-color', night ? (hot ? '#6a4420' : '#3a2c28') : (hot ? '#7a4a68' : '#4e3860'));
+      setPaint('road-asphalt-' + cls, 'line-color', night ? (hot ? '#12101a' : '#0c0e16') : (hot ? '#2c2e32' : '#26282c'));
+      setPaint('road-casing-' + cls, 'line-color', night ? (hot ? '#6a4420' : '#3a2c28') : (hot ? '#5c5852' : '#4e4c48'));
     });
     ['coletora', 'conectora', 'especial', 'arterial', 'estrutural'].forEach(function (cls) {
-      setPaint('road-centerdash-' + cls, 'line-color', night ? '#ffd27a' : '#f3d7a4');
-      setPaint('road-centerdash-' + cls, 'line-opacity', night ? 0.7 : 0.55);
+      setPaint('road-centerdash-' + cls, 'line-color', night ? '#ffd27a' : '#e6dcc8');
+      setPaint('road-centerdash-' + cls, 'line-opacity', night ? 0.7 : 0.42);
     });
     GLOW.forEach(function (cls) {
       const hot = cls === 'estrutural' || cls === 'arterial';
       setPaint('visual-glow-' + cls, 'line-color', night
         ? (hot ? 'rgba(255, 176, 64, 0.78)' : 'rgba(255, 168, 70, 0.52)')
-        : (hot ? 'rgba(255, 168, 96, 0.42)' : 'rgba(232, 140, 120, 0.24)'));
-      setPaint('visual-glow-' + cls, 'line-opacity', night ? (hot ? 0.95 : 0.72) : (hot ? 0.62 : 0.38));
+        : (hot ? 'rgba(214, 168, 112, 0.18)' : 'rgba(196, 168, 132, 0.10)'));
+      setPaint('visual-glow-' + cls, 'line-opacity', night ? (hot ? 0.95 : 0.72) : (hot ? 0.28 : 0.14));
       setLayout('visual-glow-' + cls, 'visibility', 'visible');
     });
     CLASSES.forEach(function (cls) {
       const hot = cls === 'estrutural' || cls === 'arterial' || cls === 'especial';
-      setPaint('visual-core-' + cls, 'line-color', night ? (hot ? '#ffe2a0' : '#f0c070') : '#f6d7a8');
-      setPaint('visual-core-' + cls, 'line-opacity', night ? (hot ? 0.92 : 0.58) : (hot ? 0.42 : 0.16));
+      setPaint('visual-core-' + cls, 'line-color', night ? (hot ? '#ffe2a0' : '#f0c070') : '#efe4d0');
+      setPaint('visual-core-' + cls, 'line-opacity', night ? (hot ? 0.92 : 0.58) : (hot ? 0.16 : 0.06));
     });
   }
 
   function paintLand(night) {
-    const paper = night ? '#070b18' : '#2a1e38';
+    const paper = night ? '#070b18' : '#c8c2b4';
     setPaint('paper', 'background-color', paper);
     setPaint('paper', 'background-pattern', null);
     setPaint('cartographic-land', 'fill-pattern', null);
-    setPaint('cartographic-land', 'fill-color', night ? '#0a1020' : '#322844');
+    setPaint('cartographic-land', 'fill-color', night ? '#0a1020' : '#c4bbaa');
     setPaint('cartographic-rural', 'fill-pattern', null);
-    setPaint('cartographic-rural', 'fill-color', night ? '#08101c' : '#2c243c');
+    setPaint('cartographic-rural', 'fill-color', night ? '#08101c' : '#b7b09e');
     ['urban-grass', 'municipal-green', 'squares'].forEach(function (id, i) {
       setPaint(id, 'fill-pattern', null);
       setPaint(id, 'fill-color', night
         ? ['#0a1020', '#0c1a16', '#101828'][i]
-        : ['#3a3154', '#2a4034', '#3e3458'][i]);
+        : ['#b9b3a6', '#6d7a52', '#738056'][i]);
       setPaint(id, 'fill-opacity', 1);
     });
     setPaint('national-park', 'fill-pattern', null);
-    setPaint('national-park', 'fill-color', night ? '#06140e' : '#1a3228');
-    setPaint('water', 'fill-color', night ? '#04101f' : '#2c3d66');
-    setPaint('secondary-streams', 'line-color', night ? '#0a2a48' : '#4a6288');
-    setPaint('waterfall-reference', 'line-color', night ? '#7ad4e8' : '#d8f4f8');
-    setPaint('dam-reference', 'fill-color', night ? '#1a222c' : '#4a4458');
-    setPaint('dam-reference-lines', 'line-color', night ? '#3a4654' : '#6a6078');
-    setPaint('airport-footprint', 'fill-color', night ? '#161820' : '#3a3344');
-    setPaint('airport-runways', 'line-color', night ? '#3a3e48' : '#6a6070');
+    setPaint('national-park', 'fill-color', night ? '#06140e' : '#5c6e46');
+    setPaint('water', 'fill-color', night ? '#04101f' : '#4d6d86');
+    setPaint('secondary-streams', 'line-color', night ? '#0a2a48' : '#5d7c92');
+    setPaint('waterfall-reference', 'line-color', night ? '#7ad4e8' : '#d5e6ee');
+    setPaint('dam-reference', 'fill-color', night ? '#1a222c' : '#8a8680');
+    setPaint('dam-reference-lines', 'line-color', night ? '#3a4654' : '#6e6a64');
+    setPaint('airport-footprint', 'fill-color', night ? '#161820' : '#8e8a82');
+    setPaint('airport-runways', 'line-color', night ? '#3a3e48' : '#6a6660');
     document.body.style.background = paper;
     const el = document.getElementById('map');
     if (el) el.style.background = paper;
@@ -298,19 +298,19 @@
   }
 
   function paintLabels(night) {
-    setPaint('street-labels', 'text-color', night ? '#f3e6c4' : '#ffe9c8');
-    setPaint('street-labels', 'text-halo-color', night ? '#070b18' : '#2a1c34');
-    setPaint('district-labels', 'text-color', night ? '#d8c8a0' : '#f0d8b0');
-    setPaint('district-labels', 'text-halo-color', night ? '#070b18' : '#2a1c34');
-    setPaint('place-labels', 'text-color', night ? '#ffe2a0' : '#fff1d0');
-    setPaint('place-labels', 'text-halo-color', night ? '#070b18' : '#2a1c34');
-    setPaint('place-markers', 'circle-color', night ? '#ffbf4a' : '#f0a03c');
-    setPaint('place-markers', 'circle-stroke-color', night ? '#070b18' : '#3a2a48');
-    setPaint('veg-trees', 'icon-opacity', night ? 0.42 : 0.78);
-    setPaint('veg-bushes', 'icon-opacity', night ? 0.32 : 0.7);
+    setPaint('street-labels', 'text-color', night ? '#f3e6c4' : '#f4efe6');
+    setPaint('street-labels', 'text-halo-color', night ? '#070b18' : '#3a3834');
+    setPaint('district-labels', 'text-color', night ? '#d8c8a0' : '#efe6d8');
+    setPaint('district-labels', 'text-halo-color', night ? '#070b18' : '#3a3834');
+    setPaint('place-labels', 'text-color', night ? '#ffe2a0' : '#f7f1e6');
+    setPaint('place-labels', 'text-halo-color', night ? '#070b18' : '#3a3834');
+    setPaint('place-markers', 'circle-color', night ? '#ffbf4a' : '#c4a06a');
+    setPaint('place-markers', 'circle-stroke-color', night ? '#070b18' : '#4a463e');
+    setPaint('veg-trees', 'icon-opacity', night ? 0.42 : 0.86);
+    setPaint('veg-bushes', 'icon-opacity', night ? 0.32 : 0.78);
     if (map.getLayer('sim-bus-labels')) {
-      setPaint('sim-bus-labels', 'text-color', night ? '#f3f1e4' : '#fff6e4');
-      setPaint('sim-bus-labels', 'text-halo-color', night ? '#070b18' : '#2a1c34');
+      setPaint('sim-bus-labels', 'text-color', night ? '#f3f1e4' : '#f7f3ea');
+      setPaint('sim-bus-labels', 'text-halo-color', night ? '#070b18' : '#3a3834');
     }
   }
 
@@ -318,7 +318,7 @@
     try {
       map.setLight(night
         ? { anchor: 'viewport', color: '#8ea0d0', intensity: 0.14, position: [1.15, 200, 55] }
-        : { anchor: 'viewport', color: '#ffc078', intensity: 0.62, position: [1.45, 248, 18] });
+        : { anchor: 'viewport', color: '#f0d2ae', intensity: 0.46, position: [1.32, 228, 32] });
     } catch (e) {}
     try {
       if (night) {
@@ -333,12 +333,12 @@
         });
       } else {
         map.setSky({
-          'sky-color': '#6a3a78',
-          'horizon-color': '#f0a060',
-          'sky-horizon-blend': 0.62,
-          'fog-color': '#e09068',
-          'horizon-fog-blend': 0.48,
-          'fog-ground-blend': 0.58,
+          'sky-color': '#8aa0b4',
+          'horizon-color': '#e2b888',
+          'sky-horizon-blend': 0.48,
+          'fog-color': '#d8c4a8',
+          'horizon-fog-blend': 0.36,
+          'fog-ground-blend': 0.42,
           'atmosphere-blend': 0
         });
       }
