@@ -390,9 +390,8 @@
     const box = document.createElement('div');
     box.id = 'visual-teste-toggle';
     box.setAttribute('role', 'group');
-    box.setAttribute('aria-label', 'Modo visual de teste');
+    box.setAttribute('aria-label', 'Modo visual');
     box.innerHTML =
-      '<span class="vt-badge">Teste visual</span>' +
       '<button type="button" data-modo="por-do-sol">Pôr do sol</button>' +
       '<button type="button" data-modo="noite">Noite</button>';
     document.body.appendChild(box);

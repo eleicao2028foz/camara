@@ -13,7 +13,7 @@ body.visual-teste.visual-noite #map{background:#070b18}
   display:flex;
   align-items:center;
   gap:6px;
-  padding:5px 6px 5px 8px;
+  padding:5px 6px;
   border-radius:999px;
   pointer-events:auto;
   font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
@@ -25,14 +25,6 @@ body.visual-teste.visual-noite #map{background:#070b18}
 body.visual-noite #visual-teste-toggle{
   border-color:rgba(255,176,72,.35);
   box-shadow:0 8px 18px rgba(0,0,0,.45), 0 0 16px rgba(255,140,60,.12), inset 0 1px 0 rgba(255,255,255,.08);
-}
-#visual-teste-toggle .vt-badge{
-  color:#f6d7b0;
-  font-size:10px;
-  font-weight:800;
-  letter-spacing:.04em;
-  text-transform:uppercase;
-  padding:0 4px;
 }
 #visual-teste-toggle button{
   appearance:none;
@@ -118,6 +110,5 @@ body.visual-teste .ind-pin-stem{
     right:6px;
     max-width:calc(100vw - 84px);
   }
-  #visual-teste-toggle .vt-badge{display:none}
   #visual-teste-toggle button{font-size:11px;padding:4px 8px;min-height:26px}
 }
