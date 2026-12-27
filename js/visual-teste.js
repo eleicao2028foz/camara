@@ -22,16 +22,16 @@
   const GLOW = ['estrutural', 'arterial', 'especial', 'conectora', 'coletora', 'binario', 'local'];
 
   const SUNSET_ROOF = [
-    '#a56b52', '#b07858', '#9c684c', '#c4b49a', '#d2c6b4', '#b7aea2',
-    '#8f735c', '#cbb89e', '#a89078', '#d8d0c4', '#9a7a62', '#c0b09a'
+    '#c4532c', '#d46534', '#b84328', '#a83c26', '#cc6230', '#9e3a24',
+    '#d4783c', '#b5522e', '#c85c32', '#8f3a28', '#d06a38', '#a8482a'
   ];
   const SUNSET_ROOF_TALL = [
-    '#b8b2a8', '#c6c0b6', '#a89f94', '#d4cec4', '#9e978c', '#cfc8bc',
-    '#b3aaa0', '#ddd6cc', '#a3988c', '#c2bbb0', '#aea69c', '#d0c8bc'
+    '#c4b6a4', '#b7aa9a', '#d0c4b2', '#a89888', '#cbbba8', '#9e9286',
+    '#d4c8b6', '#b0a494', '#c2b4a2', '#a69686', '#d8ccba', '#b8aa98'
   ];
   const SUNSET_WALL = [
-    '#d8cbb8', '#e4d8c8', '#cfc3b2', '#c2b6a6', '#e8e0d4', '#d2c4b0',
-    '#c8b8a4', '#ddd2c2', '#b7aa9a', '#e2d6c6', '#cbbba8', '#d6c8b6'
+    '#f0e4d0', '#e2c48a', '#e0b090', '#d8c09a', '#f4ead8', '#c9a46e',
+    '#e8c8a4', '#d4b48a', '#efe0c8', '#c8b090', '#e6d0b0', '#dcc4a0'
   ];
   const NIGHT_WALL = [
     '#2a2c44', '#3a2448', '#243848', '#3a3040', '#2c3450', '#342838',
@@ -221,47 +221,47 @@
   function paintRoads(night) {
     CLASSES.forEach(function (cls) {
       const hot = cls === 'estrutural' || cls === 'arterial' || cls === 'especial';
-      setPaint('road-asphalt-' + cls, 'line-color', night ? (hot ? '#12101a' : '#0c0e16') : (hot ? '#2c2e32' : '#26282c'));
-      setPaint('road-casing-' + cls, 'line-color', night ? (hot ? '#6a4420' : '#3a2c28') : (hot ? '#5c5852' : '#4e4c48'));
+      setPaint('road-asphalt-' + cls, 'line-color', night ? (hot ? '#12101a' : '#0c0e16') : (hot ? '#1e2126' : '#1a1d22'));
+      setPaint('road-casing-' + cls, 'line-color', night ? (hot ? '#6a4420' : '#3a2c28') : (hot ? '#6a5340' : '#4a4844'));
     });
     ['coletora', 'conectora', 'especial', 'arterial', 'estrutural'].forEach(function (cls) {
-      setPaint('road-centerdash-' + cls, 'line-color', night ? '#ffd27a' : '#e6dcc8');
-      setPaint('road-centerdash-' + cls, 'line-opacity', night ? 0.7 : 0.42);
+      setPaint('road-centerdash-' + cls, 'line-color', night ? '#ffd27a' : '#f0d7a8');
+      setPaint('road-centerdash-' + cls, 'line-opacity', night ? 0.7 : 0.5);
     });
     GLOW.forEach(function (cls) {
       const hot = cls === 'estrutural' || cls === 'arterial';
       setPaint('visual-glow-' + cls, 'line-color', night
         ? (hot ? 'rgba(255, 176, 64, 0.78)' : 'rgba(255, 168, 70, 0.52)')
-        : (hot ? 'rgba(214, 168, 112, 0.18)' : 'rgba(196, 168, 132, 0.10)'));
-      setPaint('visual-glow-' + cls, 'line-opacity', night ? (hot ? 0.95 : 0.72) : (hot ? 0.28 : 0.14));
+        : (hot ? 'rgba(232, 168, 96, 0.28)' : 'rgba(210, 168, 120, 0.14)'));
+      setPaint('visual-glow-' + cls, 'line-opacity', night ? (hot ? 0.95 : 0.72) : (hot ? 0.38 : 0.18));
       setLayout('visual-glow-' + cls, 'visibility', 'visible');
     });
     CLASSES.forEach(function (cls) {
       const hot = cls === 'estrutural' || cls === 'arterial' || cls === 'especial';
-      setPaint('visual-core-' + cls, 'line-color', night ? (hot ? '#ffe2a0' : '#f0c070') : '#efe4d0');
-      setPaint('visual-core-' + cls, 'line-opacity', night ? (hot ? 0.92 : 0.58) : (hot ? 0.16 : 0.06));
+      setPaint('visual-core-' + cls, 'line-color', night ? (hot ? '#ffe2a0' : '#f0c070') : '#f3ddb4');
+      setPaint('visual-core-' + cls, 'line-opacity', night ? (hot ? 0.92 : 0.58) : (hot ? 0.22 : 0.08));
     });
   }
 
   function paintLand(night) {
-    const paper = night ? '#070b18' : '#c8c2b4';
+    const paper = night ? '#070b18' : '#8b9094';
     setPaint('paper', 'background-color', paper);
     setPaint('paper', 'background-pattern', null);
     setPaint('cartographic-land', 'fill-pattern', null);
-    setPaint('cartographic-land', 'fill-color', night ? '#0a1020' : '#c4bbaa');
+    setPaint('cartographic-land', 'fill-color', night ? '#0a1020' : '#8e9398');
     setPaint('cartographic-rural', 'fill-pattern', null);
-    setPaint('cartographic-rural', 'fill-color', night ? '#08101c' : '#b7b09e');
+    setPaint('cartographic-rural', 'fill-color', night ? '#08101c' : '#5f7d52');
     ['urban-grass', 'municipal-green', 'squares'].forEach(function (id, i) {
       setPaint(id, 'fill-pattern', null);
       setPaint(id, 'fill-color', night
         ? ['#0a1020', '#0c1a16', '#101828'][i]
-        : ['#b9b3a6', '#6d7a52', '#738056'][i]);
+        : ['#3d7a48', '#2a6b3c', '#347544'][i]);
       setPaint(id, 'fill-opacity', 1);
     });
     setPaint('national-park', 'fill-pattern', null);
-    setPaint('national-park', 'fill-color', night ? '#06140e' : '#5c6e46');
-    setPaint('water', 'fill-color', night ? '#04101f' : '#4d6d86');
-    setPaint('secondary-streams', 'line-color', night ? '#0a2a48' : '#5d7c92');
+    setPaint('national-park', 'fill-color', night ? '#06140e' : '#1e5a34');
+    setPaint('water', 'fill-color', night ? '#04101f' : '#16508f');
+    setPaint('secondary-streams', 'line-color', night ? '#0a2a48' : '#1d5f9a');
     setPaint('waterfall-reference', 'line-color', night ? '#7ad4e8' : '#d5e6ee');
     setPaint('dam-reference', 'fill-color', night ? '#1a222c' : '#8a8680');
     setPaint('dam-reference-lines', 'line-color', night ? '#3a4654' : '#6e6a64');
@@ -318,7 +318,7 @@
     try {
       map.setLight(night
         ? { anchor: 'viewport', color: '#8ea0d0', intensity: 0.14, position: [1.15, 200, 55] }
-        : { anchor: 'viewport', color: '#f0d2ae', intensity: 0.46, position: [1.32, 228, 32] });
+        : { anchor: 'viewport', color: '#f2c898', intensity: 0.54, position: [1.38, 236, 24] });
     } catch (e) {}
     try {
       if (night) {
@@ -333,12 +333,12 @@
         });
       } else {
         map.setSky({
-          'sky-color': '#8aa0b4',
-          'horizon-color': '#e2b888',
-          'sky-horizon-blend': 0.48,
-          'fog-color': '#d8c4a8',
-          'horizon-fog-blend': 0.36,
-          'fog-ground-blend': 0.42,
+          'sky-color': '#6f8fb4',
+          'horizon-color': '#f0a05a',
+          'sky-horizon-blend': 0.56,
+          'fog-color': '#e0b080',
+          'horizon-fog-blend': 0.42,
+          'fog-ground-blend': 0.46,
           'atmosphere-blend': 0
         });
       }

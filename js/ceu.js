@@ -36,7 +36,7 @@
     const v = window.__FOZ_VISUAL_TESTE__;
     if (v && v.ativo) {
       if (v.modo === 'noite') return { ceu: hex('#070b1c'), hor: hex('#1a1430'), p: 1, m: 'sol' };
-      return { ceu: hex('#8aa0b4'), hor: hex('#e2b888'), p: 0.22, m: 'sol' };
+      return { ceu: hex('#6f8fb4'), hor: hex('#f0a05a'), p: 0.28, m: 'sol' };
     }
     const p = fase();
     let ceu, hor;

@@ -207,8 +207,8 @@
     const sunset = vis && vis.ativo && vis.modo !== 'noite';
     const night = vis && vis.ativo && vis.modo === 'noite';
     Object.keys(CLS).forEach((cls) => {
-      map.setPaintProperty('calcada-' + cls, 'line-color', night ? '#2a243c' : sunset ? '#c8c2b6' : mix(DAY.calc, NIGHT.calc, p));
-      map.setPaintProperty('calcada-meiofio-' + cls, 'line-color', night ? '#3c3454' : sunset ? '#ddd6ca' : mix(DAY.curb, NIGHT.curb, p));
+      map.setPaintProperty('calcada-' + cls, 'line-color', night ? '#2a243c' : sunset ? '#b4b0a8' : mix(DAY.calc, NIGHT.calc, p));
+      map.setPaintProperty('calcada-meiofio-' + cls, 'line-color', night ? '#3c3454' : sunset ? '#d0cbc2' : mix(DAY.curb, NIGHT.curb, p));
       map.setPaintProperty('calcada-borda-' + cls, 'line-color', night ? 'rgba(0,0,0,0.55)' : sunset ? 'rgba(58,54,48,0.28)' : mix(DAY.edge, NIGHT.edge, p));
     });
     const on = p > 0.05 ? 'visible' : 'none';

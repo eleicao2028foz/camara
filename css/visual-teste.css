@@ -1,7 +1,7 @@
 /* TESTE visual: chrome escuro translúcido para Pôr do sol e Noite Neon.
    Pinos azul royal e o botão vermelho Enviar demanda ficam iguais. */
 body.visual-teste,
-body.visual-teste #map{background:#c8c2b4}
+body.visual-teste #map{background:#8b9094}
 body.visual-teste.visual-noite,
 body.visual-teste.visual-noite #map{background:#070b18}
 
