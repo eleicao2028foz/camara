@@ -7,7 +7,7 @@
   const esperando = new Map();
   function worker() {
     if (w) return w;
-    w = new Worker('js/decod-worker.js?v=decod-v1');
+    w = new Worker('js/decod-worker.js?v=decod-v1-v20');
     w.onmessage = (e) => { const m = e.data, p = esperando.get(m.id); if (!p) return; esperando.delete(m.id); m.erro ? p[1](new Error(m.erro)) : p[0](m.r !== undefined ? m.r : m.ok); };
     w.onerror = (e) => { console.warn('decod-worker', e.message); };
     return w;

@@ -31,12 +31,7 @@
   function carregaDados() {
     return dadosP || (dadosP = gz('data/faixas/faixas.json.gz?v=rua-v1').then((b) => { dados = JSON.parse(new TextDecoder().decode(b)); }));
   }
-  function nightPhase() {
-    const v = window.__FOZ_VISUAL_TESTE__;
-    if (v && v.ativo) return v.modo === 'noite' ? 1 : 0.18;
-    const n = window.__FOZ_NIGHT__;
-    return n && typeof n.phase === 'number' && n.phase > 0 ? Math.min(1, n.phase) : 0;
-  }
+  function nightPhase() { const n = window.__FOZ_NIGHT__; return n && typeof n.phase === 'number' && n.phase > 0 ? Math.min(1, n.phase) : 0; }
 
   const VSP = `precision highp float;
     attribute vec3 a_pos; attribute vec3 a_nrm; attribute vec4 a_cf; attribute vec4 a_i;
